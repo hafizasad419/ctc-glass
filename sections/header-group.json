@@ -1,0 +1,235 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Header group",
+  "type": "header",
+  "sections": {
+    "utility-bar": {
+      "type": "section-utility-bar",
+      "blocks": {
+        "block-social": {
+          "type": "social",
+          "settings": {
+            "show_separator": false,
+            "show_on_mobile": true,
+            "mobile_align": "center",
+            "show_icons": true,
+            "social_size": 4,
+            "show_phone": false,
+            "phone_override": "+1 (737) 267-6484",
+            "show_email": false,
+            "email_override": "proof@ctcglasses.com",
+            "text_size_desktop": 2,
+            "text_size_mobile": 2,
+            "text_style": "body",
+            "text_bold": false,
+            "text_capitalize": false,
+            "text_letter_spacing": 0
+          }
+        },
+        "block-announcements": {
+          "type": "announcements",
+          "settings": {
+            "show_on_mobile": true,
+            "auto_carousel": true,
+            "carousel_speed": 8,
+            "text_size_desktop": 3,
+            "text_size_mobile": 2,
+            "text_style": "body",
+            "text_bold": false,
+            "text_capitalize": false,
+            "text_letter_spacing": 0,
+            "text_1": "2018 Platinum Award for Best Glassware from the Beverage Tasting Institute.",
+            "text_link_1": "",
+            "link_1": "shopify://collections/all",
+            "text_2": "100% German Lead-Free Crystal Glassware",
+            "text_link_2": "",
+            "link_2": "shopify://collections/all",
+            "text_3": "Custom Engraving Available",
+            "text_link_3": "",
+            "link_3": "shopify://pages/custom-engraving"
+          }
+        },
+        "social_8EaQDm": {
+          "type": "social",
+          "settings": {
+            "show_separator": true,
+            "show_on_mobile": true,
+            "mobile_align": "center",
+            "show_icons": false,
+            "social_size": 4,
+            "show_phone": true,
+            "phone_override": "+1 (737) 267-6484",
+            "show_email": true,
+            "email_override": "proof@ctcglasses.com",
+            "text_size_desktop": 2,
+            "text_size_mobile": 2,
+            "text_style": "body",
+            "text_bold": false,
+            "text_capitalize": false,
+            "text_letter_spacing": 0
+          }
+        }
+      },
+      "block_order": [
+        "block-social",
+        "block-announcements",
+        "social_8EaQDm"
+      ],
+      "settings": {
+        "color_bg": "#000000",
+        "color_text": "#ffffff",
+        "divider_top": false,
+        "divider_bottom": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "e0f0c016-df3d-49b1-9e99-2a49d0d935c1": {
+          "type": "image-menu",
+          "settings": {
+            "triggers": "",
+            "content_width": 1000,
+            "layout_alignment": "center",
+            "layout_content_priority": "navigation",
+            "enable_navigations": true,
+            "linklist_width": 50,
+            "links_per_row": 3,
+            "links_columns_spacing": 30,
+            "linklist_alignment": "left",
+            "enable_additional_content": true,
+            "additional_content_title": "",
+            "additional_content_width": 50,
+            "additional_content_per_row": 2,
+            "additional_content_spacing": 30,
+            "additional_content_alignment": "center",
+            "image_ratio": "3:4",
+            "sidebar_additional_content_per_row": "1",
+            "sidebar_additional_content_enable_carousel": true,
+            "image_1_title": "",
+            "image_1_text": "",
+            "image_1_link": "",
+            "image_2_title": "",
+            "image_2_text": "",
+            "image_2_link": "",
+            "image_3_title": "",
+            "image_3_text": "",
+            "image_3_link": "",
+            "image_4_title": "",
+            "image_4_text": "",
+            "image_4_link": "",
+            "image_5_title": "",
+            "image_5_text": "",
+            "image_5_link": "",
+            "image_6_title": "",
+            "image_6_text": "",
+            "image_6_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "e0f0c016-df3d-49b1-9e99-2a49d0d935c1"
+      ],
+      "disabled": true,
+      "settings": {
+        "menu": "main-menu",
+        "layout": "logo-left",
+        "style": "sticky",
+        "link_style": "icon",
+        "enable_chevrons": true,
+        "header_divider": false,
+        "header_bg": "#ffffff",
+        "header_text": "#111111",
+        "logo": "shopify://shop_images/CTC_Dashboard_logo.svg",
+        "header_transparent": false,
+        "header_transparent_collection": false,
+        "header_transparent_divider": true,
+        "header_transparent_text": "#ffffff",
+        "special_link_triggers": "sale",
+        "special_link_color": "#c00000",
+        "special_link_disable_on_transparent_header": false,
+        "logo_size": 40,
+        "logo_spacing": 4,
+        "logo_size_mobile": 40,
+        "logo_spacing_mobile": 0,
+        "sidebar_main_menu": "",
+        "sidebar_secondary_menu": "",
+        "sidebar_show_borders": true,
+        "sidebar_show_collection_images_in_submenu": true,
+        "sidebar_show_view_all_in_submenu": true,
+        "sidebar_view_all_style": "solid-brand",
+        "sidebar_show_contact_number": true,
+        "sidebar_show_contact_email": true,
+        "sidebar_show_social": true,
+        "enable_country_selector": true,
+        "enable_language_selector": true
+      }
+    },
+    "custom_header_linear_UPD6nq": {
+      "type": "custom-header-linear",
+      "name": "Linear Header",
+      "settings": {
+        "logo": "shopify://shop_images/CTC_Dashboard_logo.svg",
+        "logo_url": "",
+        "logo_mobile_url": "",
+        "logo_position": "left",
+        "logo_position_mobile": "center",
+        "logo_size_desktop": 90,
+        "logo_size_mobile": 46,
+        "menu": "main-menu",
+        "mobile_menu": "",
+        "nav_spacing_desktop": 26,
+        "nav_spacing_mobile": 16,
+        "font_family": "body",
+        "text_transform": "capitalize",
+        "nav_font_size_desktop": 14,
+        "nav_font_size_mobile": 18,
+        "header_height_desktop": 64,
+        "header_padding_desktop": 24,
+        "header_full_width": true,
+        "enable_responsive_scaling": true,
+        "header_height_mobile": 56,
+        "header_padding_mobile": 16,
+        "mobile_hamburger_position": "left",
+        "mobile_menu_position": "left",
+        "icon_size_desktop": 22,
+        "icon_size_mobile": 22,
+        "show_login": true,
+        "login_style": "text",
+        "login_text": "Log in",
+        "show_signup_button": true,
+        "signup_button_text": "Sign up",
+        "signup_button_link": "",
+        "show_cart": true,
+        "show_cart_count": true,
+        "header_sticky": false,
+        "enable_shadow": false,
+        "header_bg": "#ffffff",
+        "header_text": "#000000",
+        "header_text_hover": "#666666",
+        "header_accent": "#ffffff",
+        "button_bg": "#ffffff",
+        "button_text": "#1a1a1a",
+        "button_hover_bg": "#e5e5e5",
+        "button_hover_text": "#666666",
+        "header_border_width": 0,
+        "header_border_color": "#333333"
+      }
+    }
+  },
+  "order": [
+    "utility-bar",
+    "header",
+    "custom_header_linear_UPD6nq"
+  ]
+}

@@ -1,0 +1,10 @@
+# Theme Check Configuration
+# Disable specific rules that produce false positives for this theme
+
+# RemoteAsset: Google Fonts are intentionally loaded from Google's CDN
+# AssetUrlFilters: image_url is correct for Shopify image picker images
+RemoteAsset:
+  enabled: false
+
+AssetUrlFilters:
+  enabled: false

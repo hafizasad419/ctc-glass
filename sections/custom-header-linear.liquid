@@ -1,0 +1,949 @@
+{%- comment -%}
+  Custom Linear-style Header
+  A modern header with logo left, navigation center, and login/cart right.
+  Includes separate desktop and mobile customization options.
+{%- endcomment -%}
+
+{%- liquid
+  assign logo_size_desktop = section.settings.logo_size_desktop
+  assign logo_size_mobile = section.settings.logo_size_mobile
+  assign icon_size_desktop = section.settings.icon_size_desktop
+  assign icon_size_mobile = section.settings.icon_size_mobile
+  assign nav_font_size_desktop = section.settings.nav_font_size_desktop
+  assign nav_font_size_mobile = section.settings.nav_font_size_mobile
+  
+  comment
+    Calculate retina-ready image sizes (2x)
+  endcomment
+  assign logo_img_height_desktop = logo_size_desktop | times: 2
+  assign logo_img_height_mobile = logo_size_mobile | times: 2
+-%}
+
+{{ 'custom-header-linear.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .linear-header {
+    --header-bg: {{ section.settings.header_bg }};
+    --header-text: {{ section.settings.header_text }};
+    --header-text-hover: {{ section.settings.header_text_hover }};
+    --header-accent: {{ section.settings.header_accent }};
+    --header-btn-bg: {{ section.settings.button_bg }};
+    --header-btn-text: {{ section.settings.button_text }};
+    --header-btn-hover-bg: {{ section.settings.button_hover_bg }};
+    --header-btn-hover-text: {{ section.settings.button_hover_text }};
+
+    {%- comment -%} Sizing variables - responsive or fixed based on setting {%- endcomment -%}
+    {%- if section.settings.enable_responsive_scaling -%}
+      {%- comment -%} 
+        Responsive scaling using clamp(min, preferred, max)
+        - Min: customizer value (used on smaller desktops ~1200px)
+        - Preferred: vw-based scaling
+        - Max: customizer value * 1.4 (used on larger screens ~1920px+)
+        This keeps the header proportionally consistent across all desktop sizes.
+      {%- endcomment -%}
+      {%- assign logo_max_desktop = logo_size_desktop | times: 1.4 | round -%}
+      {%- assign logo_max_mobile = logo_size_mobile | times: 1.2 | round -%}
+      {%- assign icon_max_desktop = icon_size_desktop | times: 1.4 | round -%}
+      {%- assign icon_max_mobile = icon_size_mobile | times: 1.2 | round -%}
+      {%- assign nav_font_max_desktop = nav_font_size_desktop | times: 1.4 | round -%}
+      {%- assign nav_font_max_mobile = nav_font_size_mobile | times: 1.2 | round -%}
+      {%- assign header_height_max_desktop = section.settings.header_height_desktop | times: 1.4 | round -%}
+      {%- assign header_height_max_mobile = section.settings.header_height_mobile | times: 1.2 | round -%}
+      {%- assign padding_max_desktop = section.settings.header_padding_desktop | times: 1.5 | round -%}
+      {%- assign padding_max_mobile = section.settings.header_padding_mobile | times: 1.2 | round -%}
+      {%- assign nav_spacing_max_desktop = section.settings.nav_spacing_desktop | times: 1.5 | round -%}
+      {%- assign nav_spacing_max_mobile = section.settings.nav_spacing_mobile | times: 1.2 | round -%}
+
+      --logo-size-desktop: clamp({{ logo_size_desktop }}px, 3.5vw, {{ logo_max_desktop }}px);
+      --logo-size-mobile: clamp({{ logo_size_mobile }}px, 8vw, {{ logo_max_mobile }}px);
+      --icon-size-desktop: clamp({{ icon_size_desktop }}px, 1.8vw, {{ icon_max_desktop }}px);
+      --icon-size-mobile: clamp({{ icon_size_mobile }}px, 6vw, {{ icon_max_mobile }}px);
+      --nav-font-size-desktop: clamp({{ nav_font_size_desktop }}px, 1.1vw, {{ nav_font_max_desktop }}px);
+      --nav-font-size-mobile: clamp({{ nav_font_size_mobile }}px, 4.5vw, {{ nav_font_max_mobile }}px);
+      --header-height-desktop: clamp({{ section.settings.header_height_desktop }}px, 5.5vw, {{ header_height_max_desktop }}px);
+      --header-height-mobile: clamp({{ section.settings.header_height_mobile }}px, 14vw, {{ header_height_max_mobile }}px);
+      --header-padding-desktop: clamp({{ section.settings.header_padding_desktop }}px, 2.5vw, {{ padding_max_desktop }}px);
+      --header-padding-mobile: clamp({{ section.settings.header_padding_mobile }}px, 5vw, {{ padding_max_mobile }}px);
+      --nav-spacing-desktop: clamp({{ section.settings.nav_spacing_desktop }}px, 2.5vw, {{ nav_spacing_max_desktop }}px);
+      --nav-spacing-mobile: clamp({{ section.settings.nav_spacing_mobile }}px, 5vw, {{ nav_spacing_max_mobile }}px);
+    {%- else -%}
+      {%- comment -%} Fixed pixel values {%- endcomment -%}
+      --logo-size-desktop: {{ logo_size_desktop }}px;
+      --logo-size-mobile: {{ logo_size_mobile }}px;
+      --icon-size-desktop: {{ icon_size_desktop }}px;
+      --icon-size-mobile: {{ icon_size_mobile }}px;
+      --nav-font-size-desktop: {{ nav_font_size_desktop }}px;
+      --nav-font-size-mobile: {{ nav_font_size_mobile }}px;
+      --header-height-desktop: {{ section.settings.header_height_desktop }}px;
+      --header-height-mobile: {{ section.settings.header_height_mobile }}px;
+      --header-padding-desktop: {{ section.settings.header_padding_desktop }}px;
+      --header-padding-mobile: {{ section.settings.header_padding_mobile }}px;
+      --nav-spacing-desktop: {{ section.settings.nav_spacing_desktop }}px;
+      --nav-spacing-mobile: {{ section.settings.nav_spacing_mobile }}px;
+    {%- endif -%}
+
+    --header-border-width: {{ section.settings.header_border_width }}px;
+    --header-border-color: {{ section.settings.header_border_color }};
+  }
+
+  {%- if section.settings.font_family == 'heading' -%}
+    .linear-header__nav-link,
+    .linear-header__login-link,
+    .linear-header__signup-btn {
+      font-family: var(--font-heading-family);
+    }
+  {%- elsif section.settings.font_family == 'body' -%}
+    .linear-header__nav-link,
+    .linear-header__login-link,
+    .linear-header__signup-btn {
+      font-family: var(--font-body-family);
+    }
+  {%- endif -%}
+
+  {%- if section.settings.text_transform == 'uppercase' -%}
+    .linear-header__nav-link,
+    .linear-header__login-link {
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  {%- elsif section.settings.text_transform == 'capitalize' -%}
+    .linear-header__nav-link,
+    .linear-header__login-link {
+      text-transform: capitalize;
+    }
+  {%- endif -%}
+</style>
+
+<header 
+  class="linear-header{% if section.settings.enable_shadow %} linear-header--shadow{% endif %}{% if section.settings.header_full_width %} linear-header--full-width{% endif %}"
+  data-section-id="{{ section.id }}"
+  data-section-type="custom-header-linear"
+  {% if section.settings.header_sticky %}data-sticky-header="true"{% endif %}
+>
+  <div class="linear-header__container">
+    {%- comment -%} Mobile Hamburger (Left Position) {%- endcomment -%}
+    {%- if section.settings.mobile_hamburger_position == 'left' -%}
+      <div class="linear-header__hamburger-left">
+        <button 
+          class="linear-header__menu-toggle" 
+          aria-label="{{ 'layout.navigation.menu' | t }}"
+          data-a11y-dialog-show="linear-mobile-menu"
+        >
+          <span class="linear-header__icon">
+            {% render 'icons-theme', icon: 'menu' %}
+          </span>
+        </button>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Logo Section {%- endcomment -%}
+    {%- liquid
+      comment
+        Determine which logo source to use (URL takes priority over image picker)
+      endcomment
+      assign desktop_logo_url = section.settings.logo_url
+      assign mobile_logo_url = section.settings.logo_mobile_url
+      assign has_desktop_logo = false
+      assign has_mobile_logo = false
+      assign use_url_desktop = false
+      assign use_url_mobile = false
+
+      if desktop_logo_url != blank
+        assign has_desktop_logo = true
+        assign use_url_desktop = true
+      elsif section.settings.logo != blank
+        assign has_desktop_logo = true
+      endif
+
+      if mobile_logo_url != blank
+        assign has_mobile_logo = true
+        assign use_url_mobile = true
+      elsif section.settings.logo_mobile != blank
+        assign has_mobile_logo = true
+      endif
+    -%}
+    <div class="linear-header__logo{% if section.settings.logo_position == 'center' %} linear-header__logo--center{% endif %}{% if section.settings.logo_position_mobile == 'center' %} linear-header__logo--mobile-center{% elsif section.settings.logo_position_mobile == 'right' %} linear-header__logo--mobile-right{% endif %}">
+      <a href="{{ routes.root_url }}" class="linear-header__logo-link">
+        {%- if has_desktop_logo -%}
+          {%- comment -%} Desktop Logo {%- endcomment -%}
+          {%- if use_url_desktop -%}
+            <img
+              src="{{ desktop_logo_url }}"
+              alt="{{ shop.name }}"
+              class="linear-header__logo-img linear-header__logo-img--desktop"
+              loading="eager"
+              style="height: {{ logo_size_desktop }}px; width: auto;"
+            >
+          {%- else -%}
+            {%- liquid
+              assign logo_aspect_ratio = section.settings.logo.aspect_ratio
+              assign logo_width_desktop = logo_size_desktop | times: logo_aspect_ratio | round
+            -%}
+            <img
+              src="{{ section.settings.logo | image_url: width: 400 }}"
+              srcset="{{ section.settings.logo | image_url: width: 200 }} 200w,
+                      {{ section.settings.logo | image_url: width: 400 }} 400w"
+              alt="{{ section.settings.logo.alt | default: shop.name }}"
+              class="linear-header__logo-img linear-header__logo-img--desktop"
+              width="{{ logo_width_desktop }}"
+              height="{{ logo_size_desktop }}"
+              loading="eager"
+              style="max-height: {{ logo_size_desktop }}px; width: auto;"
+            >
+          {%- endif -%}
+
+          {%- comment -%} Mobile Logo {%- endcomment -%}
+          {%- if has_mobile_logo -%}
+            {%- if use_url_mobile -%}
+              <img
+                src="{{ mobile_logo_url }}"
+                alt="{{ shop.name }}"
+                class="linear-header__logo-img linear-header__logo-img--mobile"
+                loading="eager"
+                style="height: {{ logo_size_mobile }}px; width: auto;"
+              >
+            {%- else -%}
+              {%- assign logo_mobile_aspect_ratio = section.settings.logo_mobile.aspect_ratio -%}
+              {%- assign logo_mobile_width = logo_size_mobile | times: logo_mobile_aspect_ratio | round -%}
+              <img
+                src="{{ section.settings.logo_mobile | image_url: width: 300 }}"
+                srcset="{{ section.settings.logo_mobile | image_url: width: 150 }} 150w,
+                        {{ section.settings.logo_mobile | image_url: width: 300 }} 300w"
+                alt="{{ section.settings.logo_mobile.alt | default: shop.name }}"
+                class="linear-header__logo-img linear-header__logo-img--mobile"
+                width="{{ logo_mobile_width }}"
+                height="{{ logo_size_mobile }}"
+                loading="eager"
+                style="max-height: {{ logo_size_mobile }}px; width: auto;"
+              >
+            {%- endif -%}
+          {%- else -%}
+            {%- comment -%} Fallback: use desktop logo for mobile {%- endcomment -%}
+            {%- if use_url_desktop -%}
+              <img
+                src="{{ desktop_logo_url }}"
+                alt="{{ shop.name }}"
+                class="linear-header__logo-img linear-header__logo-img--mobile"
+                loading="eager"
+                style="height: {{ logo_size_mobile }}px; width: auto;"
+              >
+            {%- else -%}
+              {%- assign logo_width_mobile = logo_size_mobile | times: logo_aspect_ratio | round -%}
+              <img
+                src="{{ section.settings.logo | image_url: width: 300 }}"
+                srcset="{{ section.settings.logo | image_url: width: 150 }} 150w,
+                        {{ section.settings.logo | image_url: width: 300 }} 300w"
+                alt="{{ section.settings.logo.alt | default: shop.name }}"
+                class="linear-header__logo-img linear-header__logo-img--mobile"
+                width="{{ logo_width_mobile }}"
+                height="{{ logo_size_mobile }}"
+                loading="eager"
+                style="max-height: {{ logo_size_mobile }}px; width: auto;"
+              >
+            {%- endif -%}
+          {%- endif -%}
+        {%- else -%}
+          <span class="linear-header__logo-text">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    {%- comment -%} Desktop Navigation {%- endcomment -%}
+    {%- if section.settings.menu != blank -%}
+      <nav class="linear-header__nav linear-header__nav--desktop" role="navigation" aria-label="Main navigation">
+        <ul class="linear-header__nav-list">
+          {%- for link in section.settings.menu.links -%}
+            <li class="linear-header__nav-item{% if link.active %} linear-header__nav-item--active{% endif %}">
+              <a href="{{ link.url }}" class="linear-header__nav-link"{% if link.current %} aria-current="page"{% endif %}>
+                {{ link.title | escape }}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    {%- comment -%} Right Side Actions {%- endcomment -%}
+    <div class="linear-header__actions">
+      {%- comment -%} Desktop Actions {%- endcomment -%}
+      <div class="linear-header__actions-desktop">
+        {%- if shop.customer_accounts_enabled and section.settings.show_login -%}
+          <a href="{{ routes.account_login_url }}" class="linear-header__login-link">
+            {%- if section.settings.login_style == 'icon' -%}
+              <span class="linear-header__icon">
+                {% render 'icons-theme', icon: 'user' %}
+              </span>
+            {%- elsif section.settings.login_style == 'text_icon' -%}
+              <span class="linear-header__icon linear-header__icon--small">
+                {% render 'icons-theme', icon: 'user' %}
+              </span>
+              <span class="linear-header__login-text">
+                {%- if customer -%}
+                  {{ 'layout.customer.account' | t }}
+                {%- else -%}
+                  {{ section.settings.login_text | default: 'Log in' }}
+                {%- endif -%}
+              </span>
+            {%- else -%}
+              {%- if customer -%}
+                {{ 'layout.customer.account' | t }}
+              {%- else -%}
+                {{ section.settings.login_text | default: 'Log in' }}
+              {%- endif -%}
+            {%- endif -%}
+          </a>
+        {%- endif -%}
+
+        {%- if section.settings.show_signup_button -%}
+          <a href="{{ section.settings.signup_button_link | default: routes.account_register_url }}" class="linear-header__signup-btn">
+            {{ section.settings.signup_button_text | default: 'Sign up' }}
+          </a>
+        {%- endif -%}
+
+        {%- if section.settings.show_cart -%}
+          <cart-link class="linear-header__cart">
+            <a 
+              href="{{ routes.cart_url }}" 
+              class="linear-header__cart-link"
+              aria-label="{{ 'layout.cart.title' | t }}"
+              {% if settings.cart_type == 'modal' %}data-a11y-dialog-show="modal-cart"{% endif %}
+            >
+              <span class="linear-header__icon">
+                {% render 'icons-theme', icon: 'cart' %}
+              </span>
+              {%- if section.settings.show_cart_count -%}
+                <span class="linear-header__cart-count{% if cart.item_count == 0 %} linear-header__cart-count--empty{% endif %}">
+                  <items-count>{{ cart.item_count }}</items-count>
+                </span>
+              {%- endif -%}
+            </a>
+          </cart-link>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} Mobile Actions {%- endcomment -%}
+      <div class="linear-header__actions-mobile{% if section.settings.mobile_hamburger_position == 'left' %} linear-header__actions-mobile--hamburger-left{% endif %}">
+        {%- if section.settings.show_cart -%}
+          <cart-link class="linear-header__cart">
+            <a 
+              href="{{ routes.cart_url }}" 
+              class="linear-header__cart-link"
+              aria-label="{{ 'layout.cart.title' | t }}"
+              {% if settings.cart_type == 'modal' %}data-a11y-dialog-show="modal-cart"{% endif %}
+            >
+              <span class="linear-header__icon">
+                {% render 'icons-theme', icon: 'cart' %}
+              </span>
+              {%- if section.settings.show_cart_count -%}
+                <span class="linear-header__cart-count{% if cart.item_count == 0 %} linear-header__cart-count--empty{% endif %}">
+                  <items-count>{{ cart.item_count }}</items-count>
+                </span>
+              {%- endif -%}
+            </a>
+          </cart-link>
+        {%- endif -%}
+
+        {%- if section.settings.mobile_hamburger_position != 'left' -%}
+          <button 
+            class="linear-header__menu-toggle" 
+            aria-label="{{ 'layout.navigation.menu' | t }}"
+            data-a11y-dialog-show="linear-mobile-menu"
+          >
+            <span class="linear-header__icon">
+              {% render 'icons-theme', icon: 'menu' %}
+            </span>
+          </button>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</header>
+
+{%- comment -%} Mobile Menu Modal {%- endcomment -%}
+<modal-dialog
+  id="linear-mobile-menu"
+  class="linear-mobile-menu modal modal--{{ section.settings.mobile_menu_position }}"
+  aria-labelledby="linear-mobile-menu-title"
+  aria-hidden="true"
+>
+  <div class="linear-mobile-menu__overlay" data-a11y-dialog-hide></div>
+  <div class="linear-mobile-menu__content" role="document">
+    <div class="linear-mobile-menu__header">
+      <p id="linear-mobile-menu-title" class="u-hidden-visually">{{ 'layout.navigation.menu' | t }}</p>
+      <button 
+        class="linear-mobile-menu__close" 
+        aria-label="{{ 'layout.drawers.close' | t }}"
+        data-a11y-dialog-hide
+      >
+        {% render 'icons-theme', icon: 'close' %}
+      </button>
+    </div>
+    
+    {%- if section.settings.mobile_menu != blank -%}
+      <nav class="linear-mobile-menu__nav" role="navigation">
+        <ul class="linear-mobile-menu__list">
+          {%- for link in section.settings.mobile_menu.links -%}
+            <li class="linear-mobile-menu__item{% if link.active %} linear-mobile-menu__item--active{% endif %}">
+              <a href="{{ link.url }}" class="linear-mobile-menu__link"{% if link.current %} aria-current="page"{% endif %}>
+                {{ link.title | escape }}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- elsif section.settings.menu != blank -%}
+      <nav class="linear-mobile-menu__nav" role="navigation">
+        <ul class="linear-mobile-menu__list">
+          {%- for link in section.settings.menu.links -%}
+            <li class="linear-mobile-menu__item{% if link.active %} linear-mobile-menu__item--active{% endif %}">
+              <a href="{{ link.url }}" class="linear-mobile-menu__link"{% if link.current %} aria-current="page"{% endif %}>
+                {{ link.title | escape }}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    <div class="linear-mobile-menu__footer">
+      {%- if shop.customer_accounts_enabled and section.settings.show_login -%}
+        <a href="{{ routes.account_login_url }}" class="linear-mobile-menu__login">
+          <span class="linear-header__icon">
+            {% render 'icons-theme', icon: 'user' %}
+          </span>
+          {%- if customer -%}
+            {{ 'layout.customer.account' | t }}
+          {%- else -%}
+            {{ section.settings.login_text | default: 'Log in' }}
+          {%- endif -%}
+        </a>
+      {%- endif -%}
+      
+      {%- if section.settings.show_signup_button -%}
+        <a href="{{ section.settings.signup_button_link | default: routes.account_register_url }}" class="linear-mobile-menu__signup">
+          {{ section.settings.signup_button_text | default: 'Sign up' }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</modal-dialog>
+
+<script>
+  // Handle sticky header behavior if enabled via data attribute
+  (function() {
+    const header = document.querySelector('[data-sticky-header="true"]');
+    if (!header) return;
+    
+    // Create spacer element for sticky mode
+    const spacer = document.createElement('div');
+    spacer.className = 'linear-header__spacer';
+    spacer.setAttribute('aria-hidden', 'true');
+    header.parentNode.insertBefore(spacer, header.nextSibling);
+    
+    // Apply sticky class
+    header.classList.add('linear-header--sticky');
+    
+    let lastScroll = 0;
+    
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll <= 0) {
+        header.classList.remove('linear-header--scrolled');
+        return;
+      }
+      
+      if (currentScroll > lastScroll && currentScroll > 80) {
+        header.classList.add('linear-header--hidden');
+      } else {
+        header.classList.remove('linear-header--hidden');
+      }
+      
+      if (currentScroll > 10) {
+        header.classList.add('linear-header--scrolled');
+      } else {
+        header.classList.remove('linear-header--scrolled');
+      }
+      
+      lastScroll = currentScroll;
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Linear Header",
+  "tag": "section",
+  "class": "section-linear-header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image (desktop)"
+    },
+    {
+      "type": "url",
+      "id": "logo_url",
+      "label": "Or use logo URL (desktop)",
+      "info": "Paste a URL from Content > Files. Overrides image picker above."
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_mobile",
+      "label": "Logo image (mobile)",
+      "info": "Optional. Uses desktop logo if not set."
+    },
+    {
+      "type": "url",
+      "id": "logo_mobile_url",
+      "label": "Or use logo URL (mobile)",
+      "info": "Paste a URL from Content > Files. Overrides image picker above."
+    },
+    {
+      "type": "select",
+      "id": "logo_position",
+      "label": "Logo position (desktop)",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "logo_position_mobile",
+      "label": "Logo position (mobile)",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "logo_size_desktop",
+      "label": "Logo height (desktop)",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "logo_size_mobile",
+      "label": "Logo height (mobile)",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "link_list",
+      "id": "mobile_menu",
+      "label": "Mobile menu",
+      "info": "Optional. Uses main menu if not set."
+    },
+    {
+      "type": "range",
+      "id": "nav_spacing_desktop",
+      "label": "Navigation link spacing (desktop)",
+      "min": 8,
+      "max": 60,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "nav_spacing_mobile",
+      "label": "Navigation link spacing (mobile menu)",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "select",
+      "id": "font_family",
+      "label": "Font family",
+      "options": [
+        {
+          "value": "body",
+          "label": "Body font"
+        },
+        {
+          "value": "heading",
+          "label": "Heading font"
+        }
+      ],
+      "default": "body"
+    },
+    {
+      "type": "select",
+      "id": "text_transform",
+      "label": "Text transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "nav_font_size_desktop",
+      "label": "Navigation font size (desktop)",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "nav_font_size_mobile",
+      "label": "Navigation font size (mobile menu)",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Layout - Desktop"
+    },
+    {
+      "type": "range",
+      "id": "header_height_desktop",
+      "label": "Header height (desktop)",
+      "min": 40,
+      "max": 120,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "header_padding_desktop",
+      "label": "Horizontal padding (desktop)",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "header_full_width",
+      "label": "Full width header",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_responsive_scaling",
+      "label": "Enable responsive scaling",
+      "info": "Sizes will scale smoothly based on screen width. Customizer values become maximum sizes.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Layout - Mobile"
+    },
+    {
+      "type": "range",
+      "id": "header_height_mobile",
+      "label": "Header height (mobile)",
+      "min": 40,
+      "max": 100,
+      "step": 4,
+      "default": 56,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "header_padding_mobile",
+      "label": "Horizontal padding (mobile)",
+      "min": 0,
+      "max": 40,
+      "step": 4,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "mobile_hamburger_position",
+      "label": "Hamburger menu icon position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "mobile_menu_position",
+      "label": "Mobile menu slide direction",
+      "options": [
+        {
+          "value": "left",
+          "label": "Slide from left"
+        },
+        {
+          "value": "right",
+          "label": "Slide from right"
+        },
+        {
+          "value": "full",
+          "label": "Full screen"
+        }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "header",
+      "content": "Icons"
+    },
+    {
+      "type": "range",
+      "id": "icon_size_desktop",
+      "label": "Icon size (desktop)",
+      "min": 16,
+      "max": 40,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "icon_size_mobile",
+      "label": "Icon size (mobile)",
+      "min": 16,
+      "max": 36,
+      "step": 2,
+      "default": 22,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Login/Account"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_login",
+      "label": "Show login link",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "login_style",
+      "label": "Login display style (desktop)",
+      "options": [
+        {
+          "value": "text",
+          "label": "Text only"
+        },
+        {
+          "value": "icon",
+          "label": "Icon only"
+        },
+        {
+          "value": "text_icon",
+          "label": "Icon and text"
+        }
+      ],
+      "default": "text"
+    },
+    {
+      "type": "text",
+      "id": "login_text",
+      "label": "Login text",
+      "default": "Log in"
+    },
+    {
+      "type": "header",
+      "content": "Sign Up Button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_signup_button",
+      "label": "Show sign up button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "signup_button_text",
+      "label": "Button text",
+      "default": "Sign up"
+    },
+    {
+      "type": "url",
+      "id": "signup_button_link",
+      "label": "Button link",
+      "info": "Defaults to account registration if not set"
+    },
+    {
+      "type": "header",
+      "content": "Cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Show cart icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart_count",
+      "label": "Show cart item count",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Behavior"
+    },
+    {
+      "type": "checkbox",
+      "id": "header_sticky",
+      "label": "Sticky header",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_shadow",
+      "label": "Enable drop shadow",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "header_bg",
+      "label": "Background color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "header_text",
+      "label": "Text color",
+      "default": "#9ca3af"
+    },
+    {
+      "type": "color",
+      "id": "header_text_hover",
+      "label": "Text hover color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "header_accent",
+      "label": "Active link color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_text",
+      "label": "Button text color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_bg",
+      "label": "Button hover background",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text",
+      "label": "Button hover text color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "header",
+      "content": "Border"
+    },
+    {
+      "type": "range",
+      "id": "header_border_width",
+      "label": "Border width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "header_border_color",
+      "label": "Border color",
+      "default": "#333333"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Linear Header",
+      "category": "Header"
+    }
+  ]
+}
+{% endschema %}

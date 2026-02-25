@@ -1,0 +1,1575 @@
+{%- comment -%}
+  PKGD-Style Header Section — v2
+  Full-screen video background with configurable logo placement,
+  navigation, login/signup/cart. Two desktop layout modes.
+  Mobile: hamburger left, logo center, cart right.
+{%- endcomment -%}
+
+{%- liquid
+  comment
+    ── Logo source resolution (desktop) ──
+    URL (text field) overrides image_picker. Needed for SVGs.
+  endcomment
+  assign desk_logo_url = section.settings.logo_url_desktop
+  assign has_desk_logo_url = false
+  assign has_desk_logo_picker = false
+  if desk_logo_url != blank
+    assign has_desk_logo_url = true
+  endif
+  if section.settings.logo_desktop != blank
+    assign has_desk_logo_picker = true
+  endif
+  comment
+    ── Logo source resolution (mobile) ──
+    Falls back to desktop logo if mobile not set.
+  endcomment
+  assign mob_logo_url = section.settings.logo_url_mobile
+  assign has_mob_logo_url = false
+  assign has_mob_logo_picker = false
+  if mob_logo_url != blank
+    assign has_mob_logo_url = true
+  endif
+  if section.settings.logo_mobile != blank
+    assign has_mob_logo_picker = true
+  endif
+  comment
+    ── Sizing vars ──
+  endcomment
+  assign logo_w_desk = section.settings.logo_width_desktop
+  assign logo_w_mob = section.settings.logo_width_mobile
+  assign icon_desk = section.settings.icon_size_desktop
+  assign icon_mob = section.settings.icon_size_mobile
+  assign nav_fs_desk = section.settings.nav_font_size_desktop
+  assign nav_fs_mob = section.settings.nav_font_size_mobile
+  assign act_fs_desk = section.settings.action_font_size_desktop
+  assign nav_sp_desk = section.settings.nav_spacing_desktop
+  assign nav_sp_mob = section.settings.nav_spacing_mobile
+
+  comment
+    ── Layout mode ──
+  endcomment
+  assign desktop_layout = section.settings.desktop_layout
+
+  comment
+    ── Solid-color logo ──
+  endcomment
+  assign solid_logo = section.settings.logo_solid_color_enable
+-%}
+
+{{ 'component-image-banner.css' | asset_url | stylesheet_tag }}
+
+<style>
+  /* ============================================================
+     PKGD Header v2 — scoped styles
+     ============================================================ */
+  .pkgd-header {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    {%- if section.settings.section_full_screen -%}
+      height: 100vh;
+      min-height: 500px;
+    {%- else -%}
+      height: {{ section.settings.section_height_desktop }}px;
+    {%- endif -%}
+
+    /* ── Dynamic sizing (clamp) ── */
+    {%- if section.settings.enable_responsive_scaling -%}
+      {%- assign logo_w_max = logo_w_desk | times: 1.6 | round -%}
+      {%- assign icon_max   = icon_desk | times: 1.4 | round -%}
+      {%- assign nav_fs_max = nav_fs_desk | times: 1.4 | round -%}
+      {%- assign nav_sp_max = nav_sp_desk | times: 1.5 | round -%}
+      {%- assign act_fs_max = act_fs_desk | times: 1.4 | round -%}
+
+      --pkgd-logo-w: clamp({{ logo_w_desk }}px, 10vw, {{ logo_w_max }}px);
+      --pkgd-icon: clamp({{ icon_desk }}px, 1.6vw, {{ icon_max }}px);
+      --pkgd-nav-fs: clamp({{ nav_fs_desk }}px, 1.1vw, {{ nav_fs_max }}px);
+      --pkgd-nav-sp: clamp({{ nav_sp_desk }}px, 2.5vw, {{ nav_sp_max }}px);
+      --pkgd-act-fs: clamp({{ act_fs_desk }}px, 1vw, {{ act_fs_max }}px);
+    {%- else -%}
+      --pkgd-logo-w: {{ logo_w_desk }}px;
+      --pkgd-icon: {{ icon_desk }}px;
+      --pkgd-nav-fs: {{ nav_fs_desk }}px;
+      --pkgd-nav-sp: {{ nav_sp_desk }}px;
+      --pkgd-act-fs: {{ act_fs_desk }}px;
+    {%- endif -%}
+
+    --pkgd-logo-w-mob: {{ logo_w_mob }}px;
+    --pkgd-icon-mob: {{ icon_mob }}px;
+    --pkgd-nav-fs-mob: {{ nav_fs_mob }}px;
+    --pkgd-nav-sp-mob: {{ nav_sp_mob }}px;
+
+    /* ── Colors ── */
+    --pkgd-text: {{ section.settings.text_color }};
+    --pkgd-text-hover: {{ section.settings.text_hover_color }};
+    --pkgd-logo-color: {{ section.settings.logo_solid_color }};
+
+    /* ── Login button ── */
+    --pkgd-login-bg: {{ section.settings.login_btn_bg }};
+    --pkgd-login-text: {{ section.settings.login_btn_text }};
+    --pkgd-login-hover-bg: {{ section.settings.login_btn_hover_bg }};
+    --pkgd-login-hover-text: {{ section.settings.login_btn_hover_text }};
+    --pkgd-login-border-w: {{ section.settings.login_btn_border_width }}px;
+    --pkgd-login-border-color: {{ section.settings.login_btn_border_color }};
+    --pkgd-login-radius: {{ section.settings.login_btn_border_radius }}px;
+    --pkgd-login-pad-x: {{ section.settings.login_btn_padding_x }}px;
+    --pkgd-login-pad-y: {{ section.settings.login_btn_padding_y }}px;
+    --pkgd-login-min-w: {{ section.settings.login_btn_min_width }}px;
+    --pkgd-login-min-h: {{ section.settings.login_btn_min_height }}px;
+
+    /* ── Signup button ── */
+    --pkgd-btn-bg: {{ section.settings.signup_btn_bg }};
+    --pkgd-btn-text: {{ section.settings.signup_btn_text }};
+    --pkgd-btn-hover-bg: {{ section.settings.signup_btn_hover_bg }};
+    --pkgd-btn-hover-text: {{ section.settings.signup_btn_hover_text }};
+    --pkgd-btn-border-w: {{ section.settings.signup_btn_border_width }}px;
+    --pkgd-btn-border-color: {{ section.settings.signup_btn_border_color }};
+    --pkgd-btn-radius: {{ section.settings.signup_btn_border_radius }}px;
+    --pkgd-btn-pad-x: {{ section.settings.signup_btn_padding_x }}px;
+    --pkgd-btn-pad-y: {{ section.settings.signup_btn_padding_y }}px;
+    --pkgd-btn-min-w: {{ section.settings.signup_btn_min_width }}px;
+    --pkgd-btn-min-h: {{ section.settings.signup_btn_min_height }}px;
+
+    /* ── Per-element offsets ── */
+    --pkgd-logo-ox: {{ section.settings.logo_offset_x }}px;
+    --pkgd-logo-oy: {{ section.settings.logo_offset_y }}px;
+    --pkgd-nav-ox: {{ section.settings.nav_offset_x }}px;
+    --pkgd-nav-oy: {{ section.settings.nav_offset_y }}px;
+    --pkgd-login-ox: {{ section.settings.login_offset_x }}px;
+    --pkgd-login-oy: {{ section.settings.login_offset_y }}px;
+    --pkgd-cart-ox: {{ section.settings.cart_offset_x }}px;
+    --pkgd-cart-oy: {{ section.settings.cart_offset_y }}px;
+  }
+
+  @media screen and (max-width: 768px) {
+    .pkgd-header {
+      {%- if section.settings.section_full_screen -%}
+        height: 100vh; min-height: 400px;
+      {%- else -%}
+        height: {{ section.settings.section_height_mobile }}px;
+      {%- endif -%}
+    }
+  }
+
+  /* ── Video Background ── */
+  .pkgd-header__video-bg { position: absolute; inset: 0; z-index: 0; }
+  .pkgd-header__video-bg lazy-video,
+  .pkgd-header__video-bg lazy-video-switcher { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+  .pkgd-header__video-bg lazy-video > *,
+  .pkgd-header__video-bg media-poster { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pkgd-header__video-bg video,
+  .pkgd-header__video-bg media-poster img,
+  .pkgd-header__video-bg lazy-video img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  .pkgd-header__video-bg .theme-spinner { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+  /* ── Overlay ── */
+  .pkgd-header__overlay {
+    position: absolute; inset: 0; z-index: 1;
+    background: {{ section.settings.overlay_color }};
+    opacity: {{ section.settings.overlay_strength | times: 1.0 | divided_by: 100 }};
+    pointer-events: none;
+  }
+
+  /* ── Placeholder ── */
+  .pkgd-header__placeholder { position: absolute; inset: 0; z-index: 0; background: #111; display: flex; align-items: center; justify-content: center; }
+  .pkgd-header__placeholder svg { width: 100%; height: 100%; opacity: 0.15; }
+
+  /* ── Content Container ── */
+  .pkgd-header__content {
+    position: relative; z-index: 2; width: 100%; height: 100%;
+    display: flex; flex-direction: column; color: var(--pkgd-text);
+  }
+
+  /* ===========================================================
+     TOP BAR — 3-column grid for proper alignment
+     =========================================================== */
+  .pkgd-header__top-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 24px 40px;
+    width: 100%;
+    flex-shrink: 0;
+    gap: 20px;
+  }
+  /* Left region */
+  .pkgd-header__top-left {
+    display: flex;
+    align-items: center;
+    justify-self: start;
+  }
+  /* Only apply logo offset when logo actually lives in this column (logo-left mode) */
+  .pkgd-header--logo-left .pkgd-header__top-left {
+    transform: translate(var(--pkgd-logo-ox), var(--pkgd-logo-oy));
+  }
+  /* Center region */
+  .pkgd-header__top-center {
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    transform: translate(var(--pkgd-nav-ox), var(--pkgd-nav-oy));
+  }
+  /* Right region */
+  .pkgd-header__top-right {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 20px;
+  }
+
+  @media screen and (max-width: 768px) {
+    .pkgd-header__top-bar {
+      grid-template-columns: auto 1fr auto;
+      padding: 14px 16px;
+      gap: 10px;
+    }
+    .pkgd-header__top-left { transform: none; }
+    .pkgd-header__top-center { transform: none; }
+  }
+
+  /* ── Desktop-only elements ── */
+  .pkgd-header__desk-only { display: flex; align-items: center; }
+  @media screen and (max-width: 768px) { .pkgd-header__desk-only { display: none !important; } }
+
+  /* ── Mobile-only elements ── */
+  .pkgd-header__mob-only { display: none; }
+  @media screen and (max-width: 768px) { .pkgd-header__mob-only { display: flex; align-items: center; } }
+
+  /* ===========================================================
+     LOGO
+     =========================================================== */
+  .pkgd-header__logo-link { display: inline-flex; align-items: center; text-decoration: none; }
+  .pkgd-header__logo-img { width: var(--pkgd-logo-w); height: auto; display: block; }
+  .pkgd-header__logo-img--mobile { width: var(--pkgd-logo-w-mob); height: auto; display: block; }
+  .pkgd-header__logo-text { color: var(--pkgd-text); font-size: 2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; }
+
+  /* Logo row (logo-above mode only) — sits above the nav bar */
+  .pkgd-header__logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 24px 40px 0;
+    flex-shrink: 0;
+  }
+  .pkgd-header__logo-row-inner {
+    transform: translate(var(--pkgd-logo-ox), var(--pkgd-logo-oy));
+  }
+  @media screen and (max-width: 768px) {
+    .pkgd-header__logo-row { display: none; }
+  }
+
+  /* Remaining hero space (pushes content to top in logo-above mode) */
+  .pkgd-header__spacer {
+    flex: 1;
+  }
+  @media screen and (max-width: 768px) {
+    .pkgd-header__spacer { display: none; }
+  }
+
+  /* Mobile logo (always in top bar center on mobile) */
+  .pkgd-header__mob-logo {
+    display: none;
+    flex: 1; justify-content: center;
+  }
+  @media screen and (max-width: 768px) {
+    .pkgd-header__mob-logo { display: flex; align-items: center; }
+  }
+
+  /* ── Solid-color logo treatment ── */
+  {%- if solid_logo -%}
+    .pkgd-logo-color-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .pkgd-logo-color-wrap img {
+      filter: brightness(0) invert(1);
+    }
+    /* For non-white colors, overlay via mix-blend-mode */
+    {%- assign logo_color_lower = section.settings.logo_solid_color | downcase -%}
+    {%- unless logo_color_lower == '#ffffff' or logo_color_lower == '#fff' or logo_color_lower == 'white' -%}
+      .pkgd-logo-color-wrap {
+        background: var(--pkgd-logo-color);
+        isolation: isolate;
+      }
+      .pkgd-logo-color-wrap img {
+        filter: brightness(0) invert(1);
+        mix-blend-mode: multiply;
+      }
+    {%- endunless -%}
+  {%- endif -%}
+
+  /* ===========================================================
+     NAVIGATION
+     =========================================================== */
+  .pkgd-header__nav-list {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    flex-wrap: wrap; gap: var(--pkgd-nav-sp);
+  }
+  .pkgd-header__nav-link {
+    color: var(--pkgd-text); text-decoration: none;
+    font-size: var(--pkgd-nav-fs); text-transform: uppercase;
+    letter-spacing: 0.12em; font-weight: 500;
+    transition: color 0.2s ease, opacity 0.2s ease;
+    white-space: nowrap; padding: 4px 0;
+  }
+  .pkgd-header__nav-link:hover { color: var(--pkgd-text-hover); opacity: 0.85; }
+  .pkgd-header__nav-item--active .pkgd-header__nav-link { opacity: 1; border-bottom: 1px solid var(--pkgd-text); }
+
+  {%- if section.settings.font_family == 'heading' -%}
+    .pkgd-header__nav-link, .pkgd-header__login-link, .pkgd-header__signup-btn { font-family: var(--font-heading-family); }
+  {%- elsif section.settings.font_family == 'body' -%}
+    .pkgd-header__nav-link, .pkgd-header__login-link, .pkgd-header__signup-btn { font-family: var(--font-body-family); }
+  {%- endif -%}
+
+  /* ===========================================================
+     ACTIONS (login / signup / cart)
+     =========================================================== */
+  .pkgd-header__login-wrap {
+    display: flex; align-items: center;
+    transform: translate(var(--pkgd-login-ox), var(--pkgd-login-oy));
+  }
+  .pkgd-header__cart-wrap {
+    display: flex; align-items: center;
+    transform: translate(var(--pkgd-cart-ox), var(--pkgd-cart-oy));
+  }
+  @media screen and (max-width: 768px) {
+    .pkgd-header__login-wrap, .pkgd-header__cart-wrap { transform: none; }
+  }
+
+  .pkgd-header__login-link {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: var(--pkgd-login-pad-y) var(--pkgd-login-pad-x);
+    min-width: var(--pkgd-login-min-w);
+    min-height: var(--pkgd-login-min-h);
+    background: var(--pkgd-login-bg); color: var(--pkgd-login-text);
+    text-decoration: none; font-size: var(--pkgd-act-fs);
+    font-weight: 600; letter-spacing: 0.02em;
+    border: var(--pkgd-login-border-w) solid var(--pkgd-login-border-color);
+    border-radius: var(--pkgd-login-radius);
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    box-sizing: border-box;
+  }
+  .pkgd-header__login-link:hover {
+    background: var(--pkgd-login-hover-bg); color: var(--pkgd-login-hover-text);
+  }
+
+  .pkgd-header__signup-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: var(--pkgd-btn-pad-y) var(--pkgd-btn-pad-x);
+    min-width: var(--pkgd-btn-min-w);
+    min-height: var(--pkgd-btn-min-h);
+    background: var(--pkgd-btn-bg); color: var(--pkgd-btn-text);
+    text-decoration: none; font-size: var(--pkgd-act-fs);
+    font-weight: 600; letter-spacing: 0.02em;
+    border: var(--pkgd-btn-border-w) solid var(--pkgd-btn-border-color);
+    border-radius: var(--pkgd-btn-radius);
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    box-sizing: border-box;
+  }
+  .pkgd-header__signup-btn:hover {
+    background: var(--pkgd-btn-hover-bg); color: var(--pkgd-btn-hover-text);
+  }
+
+  .pkgd-header__cart-link {
+    color: var(--pkgd-text); text-decoration: none;
+    display: flex; align-items: center; gap: 4px;
+    transition: color 0.2s ease; position: relative;
+  }
+  .pkgd-header__cart-link:hover { color: var(--pkgd-text-hover); }
+  .pkgd-header__cart-link .pkgd-header__icon svg { width: var(--pkgd-icon); height: var(--pkgd-icon); }
+
+  .pkgd-header__cart-count {
+    font-size: 11px; font-weight: 700;
+    background: var(--pkgd-text); color: #000; border-radius: 50%;
+    min-width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;
+    position: absolute; top: -6px; right: -10px;
+  }
+  .pkgd-header__cart-count--empty { display: none; }
+
+  /* ── Hamburger toggle ── */
+  .pkgd-header__menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    background: transparent;
+    border: none;
+    color: var(--pkgd-text);
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  .pkgd-header__menu-toggle:hover,
+  .pkgd-header__menu-toggle:focus {
+    color: var(--pkgd-text-hover);
+  }
+
+  /* ── Mobile cart ── */
+  .pkgd-header__mob-cart-link {
+    color: var(--pkgd-text); text-decoration: none;
+    display: flex; align-items: center; position: relative;
+  }
+  .pkgd-header__mob-cart-link svg { width: var(--pkgd-icon-mob); height: var(--pkgd-icon-mob); }
+  .pkgd-header__mob-cart-count {
+    font-size: 10px; font-weight: 700; background: var(--pkgd-text); color: #000;
+    border-radius: 50%; min-width: 16px; height: 16px;
+    display: flex; align-items: center; justify-content: center;
+    position: absolute; top: -5px; right: -8px;
+  }
+  .pkgd-header__mob-cart-count--empty { display: none; }
+
+  /* ── Icon wrapper ── */
+  .pkgd-header__icon { display: inline-flex; align-items: center; justify-content: center; }
+  .pkgd-header__icon svg { width: var(--pkgd-icon); height: var(--pkgd-icon); fill: currentColor; }
+  @media screen and (max-width: 768px) {
+    .pkgd-header__icon svg { width: var(--pkgd-icon-mob); height: var(--pkgd-icon-mob); }
+  }
+  .pkgd-header__icon--sm svg { width: 18px; height: 18px; }
+
+  /* ===========================================================
+     MOBILE MENU (drawer) — matches linear-header formatting
+     =========================================================== */
+  .pkgd-mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+  }
+  .pkgd-mobile-menu:not([aria-hidden="true"]) {
+    display: block;
+  }
+
+  .pkgd-mobile-menu .modal__overlay,
+  .pkgd-mobile-menu .pkgd-mobile-menu__overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+  }
+
+  .pkgd-mobile-menu__panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 320px;
+    background: {{ section.settings.mobile_menu_bg }};
+    color: {{ section.settings.mobile_menu_text }};
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  /* Slide direction variants */
+  .pkgd-mobile-menu--left .pkgd-mobile-menu__panel {
+    left: 0;
+    animation: pkgdSlideInLeft 0.3s ease;
+  }
+  .pkgd-mobile-menu--right .pkgd-mobile-menu__panel {
+    right: 0;
+    animation: pkgdSlideInRight 0.3s ease;
+  }
+  .pkgd-mobile-menu--full .pkgd-mobile-menu__panel {
+    max-width: none;
+    animation: pkgdFadeIn 0.3s ease;
+  }
+
+  @keyframes pkgdSlideInLeft {
+    from { transform: translateX(-100%); opacity: 0; }
+    to   { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes pkgdSlideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to   { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes pkgdFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .pkgd-mobile-menu__header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .pkgd-mobile-menu__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    background: transparent;
+    border: none;
+    color: {{ section.settings.mobile_menu_text }};
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  .pkgd-mobile-menu__close:hover,
+  .pkgd-mobile-menu__close:focus {
+    opacity: 0.7;
+  }
+  .pkgd-mobile-menu__close svg,
+  .pkgd-mobile-menu__close .icon { width: 24px; height: 24px; }
+  .pkgd-mobile-menu__close .icon svg { width: 100%; height: 100%; stroke: currentColor; stroke-width: 1.5; fill: none; }
+
+  .pkgd-mobile-menu__nav {
+    flex: 1;
+    padding: 24px 20px;
+  }
+  .pkgd-mobile-menu__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .pkgd-mobile-menu__item {
+    margin: 0;
+    padding: 0;
+  }
+  .pkgd-mobile-menu__link {
+    display: block;
+    padding: var(--pkgd-nav-sp-mob) 0;
+    color: {{ section.settings.mobile_menu_text }};
+    text-decoration: none;
+    font-size: var(--pkgd-nav-fs-mob);
+    font-weight: 500;
+    transition: color 0.2s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .pkgd-mobile-menu__link:hover,
+  .pkgd-mobile-menu__link:focus {
+    opacity: 0.7;
+  }
+  .pkgd-mobile-menu__item--active .pkgd-mobile-menu__link {
+    font-weight: 700;
+    color: {{ section.settings.mobile_menu_text }};
+  }
+  .pkgd-mobile-menu__item:last-child .pkgd-mobile-menu__link {
+    border-bottom: none;
+  }
+
+  .pkgd-mobile-menu__footer {
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pkgd-mobile-menu__login {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0;
+    color: {{ section.settings.mobile_menu_text }};
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+  .pkgd-mobile-menu__login:hover,
+  .pkgd-mobile-menu__login:focus {
+    opacity: 0.7;
+  }
+  .pkgd-mobile-menu__login .pkgd-header__icon svg,
+  .pkgd-mobile-menu__login .pkgd-header__icon .icon { width: 20px; height: 20px; }
+  .pkgd-mobile-menu__signup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 20px;
+    background: var(--pkgd-btn-bg);
+    color: var(--pkgd-btn-text);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .pkgd-mobile-menu__signup:hover,
+  .pkgd-mobile-menu__signup:focus {
+    background: var(--pkgd-btn-hover-bg);
+    color: var(--pkgd-btn-hover-text);
+  }
+</style>
+
+{%- comment -%}
+  ============================================================
+  HTML
+  ============================================================
+{%- endcomment -%}
+<section
+  class="pkgd-header{% if desktop_layout == 'logo-left' %} pkgd-header--logo-left{% endif %}"
+  data-section-id="{{ section.id }}"
+  data-section-type="pkgd-header"
+>
+  {%- comment -%} ===== Video Background ===== {%- endcomment -%}
+  {%- if section.settings.video_desktop or section.settings.video_mobile -%}
+    <div class="pkgd-header__video-bg">
+      {%- if section.settings.video_desktop and section.settings.video_mobile -%}
+        <lazy-video-switcher>
+      {%- endif -%}
+      {%- if section.settings.video_desktop -%}
+        {% render 'lazy-video', video: section.settings.video_desktop, class: 'pkgd-header__video', screen_size: 'desktop' %}
+      {%- endif -%}
+      {%- if section.settings.video_mobile -%}
+        {% render 'lazy-video', video: section.settings.video_mobile, class: 'pkgd-header__video', screen_size: 'mobile' %}
+      {%- endif -%}
+      {%- if section.settings.video_desktop and section.settings.video_mobile -%}
+        </lazy-video-switcher>
+      {%- endif -%}
+    </div>
+  {%- else -%}
+    <div class="pkgd-header__placeholder">
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    </div>
+  {%- endif -%}
+
+  <div class="pkgd-header__overlay"></div>
+
+  <div class="pkgd-header__content">
+
+    {%- comment -%}
+      ════════════════════════════════════════════════════
+      LOGO ROW — only in "logo-above" mode, desktop only
+      Renders the logo centered on its own row ABOVE the nav bar.
+      ════════════════════════════════════════════════════
+    {%- endcomment -%}
+    {%- if desktop_layout == 'logo-above' -%}
+      <div class="pkgd-header__logo-row">
+        <div class="pkgd-header__logo-row-inner">
+          {%- if solid_logo -%}<div class="pkgd-logo-color-wrap">{%- endif -%}
+          <a href="{{ routes.root_url }}" class="pkgd-header__logo-link">
+            {%- if has_desk_logo_url -%}
+              <img src="{{ desk_logo_url }}" alt="{{ shop.name }}" class="pkgd-header__logo-img" width="{{ logo_w_desk }}" height="{{ logo_w_desk }}" loading="eager" style="width:{{ logo_w_desk }}px;height:auto;">
+            {%- elsif has_desk_logo_picker -%}
+              {%- assign dla2 = section.settings.logo_desktop.aspect_ratio | default: 1 -%}
+              {%- assign dlh2 = logo_w_desk | divided_by: dla2 | round -%}
+              <img src="{{ section.settings.logo_desktop | image_url: width: 600 }}" srcset="{{ section.settings.logo_desktop | image_url: width: 300 }} 300w, {{ section.settings.logo_desktop | image_url: width: 600 }} 600w" alt="{{ section.settings.logo_desktop.alt | default: shop.name }}" class="pkgd-header__logo-img" width="{{ logo_w_desk }}" height="{{ dlh2 }}" loading="eager" style="width:{{ logo_w_desk }}px;height:auto;">
+            {%- else -%}
+              <span class="pkgd-header__logo-text">{{ shop.name }}</span>
+            {%- endif -%}
+          </a>
+          {%- if solid_logo -%}</div>{%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%}
+      ════════════════════════════════════════════════════
+      TOP BAR — 3-column grid
+        Left:   logo (logo-left mode) OR hamburger (mobile)
+        Center: nav (desktop)         OR mobile logo (mobile)
+        Right:  login+signup+cart
+      ════════════════════════════════════════════════════
+    {%- endcomment -%}
+    <div class="pkgd-header__top-bar">
+
+      {%- comment -%} ── LEFT COLUMN ── {%- endcomment -%}
+      <div class="pkgd-header__top-left">
+        {%- comment -%} Mobile hamburger (left position) {%- endcomment -%}
+        {%- if section.settings.mobile_hamburger_position == 'left' -%}
+          <div class="pkgd-header__mob-only">
+            <button
+              class="pkgd-header__menu-toggle"
+              aria-label="{{ 'layout.navigation.menu' | t }}"
+              data-a11y-dialog-show="pkgd-mobile-menu"
+            >
+              <span class="pkgd-header__icon">{% render 'icons-theme', icon: 'menu' %}</span>
+            </button>
+          </div>
+        {%- endif -%}
+
+        {%- comment -%} Desktop logo — only in logo-left mode {%- endcomment -%}
+        {%- if desktop_layout == 'logo-left' -%}
+          <div class="pkgd-header__desk-only">
+            {%- if solid_logo -%}<div class="pkgd-logo-color-wrap">{%- endif -%}
+            <a href="{{ routes.root_url }}" class="pkgd-header__logo-link">
+              {%- if has_desk_logo_url -%}
+                <img src="{{ desk_logo_url }}" alt="{{ shop.name }}" class="pkgd-header__logo-img" width="{{ logo_w_desk }}" height="{{ logo_w_desk }}" loading="eager" style="width:{{ logo_w_desk }}px;height:auto;">
+              {%- elsif has_desk_logo_picker -%}
+                {%- assign dla = section.settings.logo_desktop.aspect_ratio | default: 1 -%}
+                {%- assign dlh = logo_w_desk | divided_by: dla | round -%}
+                <img src="{{ section.settings.logo_desktop | image_url: width: 600 }}" srcset="{{ section.settings.logo_desktop | image_url: width: 300 }} 300w, {{ section.settings.logo_desktop | image_url: width: 600 }} 600w" alt="{{ section.settings.logo_desktop.alt | default: shop.name }}" class="pkgd-header__logo-img" width="{{ logo_w_desk }}" height="{{ dlh }}" loading="eager" style="width:{{ logo_w_desk }}px;height:auto;">
+              {%- else -%}
+                <span class="pkgd-header__logo-text">{{ shop.name }}</span>
+              {%- endif -%}
+            </a>
+            {%- if solid_logo -%}</div>{%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} ── CENTER COLUMN ── {%- endcomment -%}
+      <div class="pkgd-header__top-center">
+        {%- comment -%} Mobile logo {%- endcomment -%}
+        <div class="pkgd-header__mob-logo">
+          {%- if solid_logo -%}<div class="pkgd-logo-color-wrap">{%- endif -%}
+          <a href="{{ routes.root_url }}" class="pkgd-header__logo-link">
+            {%- if has_mob_logo_url -%}
+              <img src="{{ mob_logo_url }}" alt="{{ shop.name }}" class="pkgd-header__logo-img--mobile" width="{{ logo_w_mob }}" height="{{ logo_w_mob }}" loading="eager" style="width:{{ logo_w_mob }}px;height:auto;">
+            {%- elsif has_mob_logo_picker -%}
+              {%- assign mla = section.settings.logo_mobile.aspect_ratio | default: 1 -%}
+              {%- assign mlh = logo_w_mob | divided_by: mla | round -%}
+              <img src="{{ section.settings.logo_mobile | image_url: width: 400 }}" alt="{{ section.settings.logo_mobile.alt | default: shop.name }}" class="pkgd-header__logo-img--mobile" width="{{ logo_w_mob }}" height="{{ mlh }}" loading="eager" style="width:{{ logo_w_mob }}px;height:auto;">
+            {%- elsif has_desk_logo_url -%}
+              <img src="{{ desk_logo_url }}" alt="{{ shop.name }}" class="pkgd-header__logo-img--mobile" width="{{ logo_w_mob }}" height="{{ logo_w_mob }}" loading="eager" style="width:{{ logo_w_mob }}px;height:auto;">
+            {%- elsif has_desk_logo_picker -%}
+              <img src="{{ section.settings.logo_desktop | image_url: width: 400 }}" alt="{{ section.settings.logo_desktop.alt | default: shop.name }}" class="pkgd-header__logo-img--mobile" width="{{ logo_w_mob }}" height="{{ logo_w_mob }}" loading="eager" style="width:{{ logo_w_mob }}px;height:auto;">
+            {%- else -%}
+              <span class="pkgd-header__logo-text">{{ shop.name }}</span>
+            {%- endif -%}
+          </a>
+          {%- if solid_logo -%}</div>{%- endif -%}
+        </div>
+
+        {%- comment -%} Desktop navigation {%- endcomment -%}
+        {%- if section.settings.menu != blank -%}
+          <nav class="pkgd-header__desk-only" role="navigation" aria-label="Main navigation">
+            <ul class="pkgd-header__nav-list">
+              {%- for link in section.settings.menu.links -%}
+                <li class="pkgd-header__nav-item{% if link.active %} pkgd-header__nav-item--active{% endif %}">
+                  <a href="{{ link.url }}" class="pkgd-header__nav-link" {%- if link.current %} aria-current="page"{% endif %}>
+                    {{ link.title | escape }}
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </nav>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} ── RIGHT COLUMN ── {%- endcomment -%}
+      <div class="pkgd-header__top-right">
+        {%- comment -%} Desktop: login + signup + cart {%- endcomment -%}
+        <div class="pkgd-header__desk-only" style="gap:20px;">
+          {%- if shop.customer_accounts_enabled and section.settings.show_login -%}
+            <div class="pkgd-header__login-wrap">
+              <a href="{{ routes.account_login_url }}" class="pkgd-header__login-link">
+                {%- if section.settings.login_style == 'icon' -%}
+                  <span class="pkgd-header__icon">{% render 'icons-theme', icon: 'user' %}</span>
+                {%- elsif section.settings.login_style == 'text_icon' -%}
+                  <span class="pkgd-header__icon pkgd-header__icon--sm">{% render 'icons-theme', icon: 'user' %}</span>
+                  <span>{%- if customer -%}{{ 'layout.customer.account' | t }}{%- else -%}{{ section.settings.login_text | default: 'Log in' }}{%- endif -%}</span>
+                {%- else -%}
+                  {%- if customer -%}{{ 'layout.customer.account' | t }}{%- else -%}{{ section.settings.login_text | default: 'Log in' }}{%- endif -%}
+                {%- endif -%}
+              </a>
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.show_signup_button -%}
+            <a href="{{ section.settings.signup_button_link | default: routes.account_register_url }}" class="pkgd-header__signup-btn">
+              {{ section.settings.signup_button_text | default: 'Sign up' }}
+            </a>
+          {%- endif -%}
+
+          {%- if section.settings.show_cart -%}
+            <div class="pkgd-header__cart-wrap">
+              <cart-link>
+                <a href="{{ routes.cart_url }}" class="pkgd-header__cart-link" aria-label="{{ 'layout.cart.title' | t }}" {%- if settings.cart_type == 'modal' %} data-a11y-dialog-show="modal-cart"{% endif %}>
+                  <span class="pkgd-header__icon">{% render 'icons-theme', icon: 'cart' %}</span>
+                  {%- if section.settings.show_cart_count -%}
+                    <span class="pkgd-header__cart-count{% if cart.item_count == 0 %} pkgd-header__cart-count--empty{% endif %}"><items-count>{{ cart.item_count }}</items-count></span>
+                  {%- endif -%}
+                </a>
+              </cart-link>
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} Mobile: cart + hamburger (right position) {%- endcomment -%}
+        <div class="pkgd-header__mob-only" style="gap:12px;">
+          {%- if section.settings.show_cart -%}
+            <cart-link>
+              <a href="{{ routes.cart_url }}" class="pkgd-header__mob-cart-link" aria-label="{{ 'layout.cart.title' | t }}" {%- if settings.cart_type == 'modal' %} data-a11y-dialog-show="modal-cart"{% endif %}>
+                <span class="pkgd-header__icon">{% render 'icons-theme', icon: 'cart' %}</span>
+                {%- if section.settings.show_cart_count -%}
+                  <span class="pkgd-header__mob-cart-count{% if cart.item_count == 0 %} pkgd-header__mob-cart-count--empty{% endif %}"><items-count>{{ cart.item_count }}</items-count></span>
+                {%- endif -%}
+              </a>
+            </cart-link>
+          {%- endif -%}
+
+          {%- if section.settings.mobile_hamburger_position == 'right' -%}
+            <button
+              class="pkgd-header__menu-toggle"
+              aria-label="{{ 'layout.navigation.menu' | t }}"
+              data-a11y-dialog-show="pkgd-mobile-menu"
+            >
+              <span class="pkgd-header__icon">{% render 'icons-theme', icon: 'menu' %}</span>
+            </button>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    {%- comment -%} Spacer pushes logo-row + nav-bar to the top of the hero {%- endcomment -%}
+    <div class="pkgd-header__spacer"></div>
+
+  </div>
+</section>
+
+{%- comment -%} ===== Mobile Menu Drawer ===== {%- endcomment -%}
+<modal-dialog
+  id="pkgd-mobile-menu"
+  class="pkgd-mobile-menu modal pkgd-mobile-menu--{{ section.settings.mobile_menu_position }}"
+  aria-labelledby="pkgd-mobile-menu-title"
+  aria-hidden="true"
+>
+  <div class="pkgd-mobile-menu__overlay" data-a11y-dialog-hide></div>
+  <div class="pkgd-mobile-menu__panel" role="document">
+    <div class="pkgd-mobile-menu__header">
+      <p id="pkgd-mobile-menu-title" class="u-hidden-visually">{{ 'layout.navigation.menu' | t }}</p>
+      <button class="pkgd-mobile-menu__close" aria-label="{{ 'layout.drawers.close' | t }}" data-a11y-dialog-hide>
+        {% render 'icons-theme', icon: 'close' %}
+      </button>
+    </div>
+
+    {%- assign mob_menu = section.settings.mobile_menu | default: section.settings.menu -%}
+    {%- if mob_menu != blank -%}
+      <nav class="pkgd-mobile-menu__nav" role="navigation">
+        <ul class="pkgd-mobile-menu__list">
+          {%- for link in mob_menu.links -%}
+            <li class="pkgd-mobile-menu__item{% if link.active %} pkgd-mobile-menu__item--active{% endif %}">
+              <a href="{{ link.url }}" class="pkgd-mobile-menu__link" {%- if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    <div class="pkgd-mobile-menu__footer">
+      {%- if shop.customer_accounts_enabled and section.settings.show_login -%}
+        <a href="{{ routes.account_login_url }}" class="pkgd-mobile-menu__login">
+          <span class="pkgd-header__icon">{% render 'icons-theme', icon: 'user' %}</span>
+          {%- if customer -%}{{ 'layout.customer.account' | t }}{%- else -%}{{ section.settings.login_text | default: 'Log in' }}{%- endif -%}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.show_signup_button -%}
+        <a href="{{ section.settings.signup_button_link | default: routes.account_register_url }}" class="pkgd-mobile-menu__signup">
+          {{ section.settings.signup_button_text | default: 'Sign up' }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</modal-dialog>
+
+{%- if section.settings.video_desktop and section.settings.video_mobile -%}
+  <script src="{{ 'lazy-video-switcher.js' | asset_url }}" type="module"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "PKGD Header",
+  "tag": "section",
+  "class": "section-pkgd-header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background Video"
+    },
+    {
+      "type": "video",
+      "id": "video_desktop",
+      "label": "Desktop video",
+      "info": "Plays on loop, muted, as a background."
+    },
+    {
+      "type": "video",
+      "id": "video_mobile",
+      "label": "Mobile video",
+      "info": "Optional. Falls back to desktop video."
+    },
+
+    {
+      "type": "header",
+      "content": "Logo — Desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_desktop",
+      "label": "Desktop logo image",
+      "info": "For PNG/JPG. Use the URL field below for SVG."
+    },
+    {
+      "type": "text",
+      "id": "logo_url_desktop",
+      "label": "Desktop logo URL (SVGs)",
+      "info": "Paste CDN URL from Content > Files. Overrides image picker."
+    },
+    {
+      "type": "range",
+      "id": "logo_width_desktop",
+      "label": "Desktop logo width",
+      "min": 40,
+      "max": 400,
+      "step": 5,
+      "default": 150,
+      "unit": "px"
+    },
+
+    {
+      "type": "header",
+      "content": "Logo — Mobile"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_mobile",
+      "label": "Mobile logo image",
+      "info": "Optional. Falls back to desktop logo."
+    },
+    {
+      "type": "text",
+      "id": "logo_url_mobile",
+      "label": "Mobile logo URL (SVGs)",
+      "info": "Optional. Falls back to desktop logo URL."
+    },
+    {
+      "type": "range",
+      "id": "logo_width_mobile",
+      "label": "Mobile logo width",
+      "min": 30,
+      "max": 200,
+      "step": 5,
+      "default": 80,
+      "unit": "px"
+    },
+
+    {
+      "type": "header",
+      "content": "Desktop Layout"
+    },
+    {
+      "type": "select",
+      "id": "desktop_layout",
+      "label": "Desktop logo position",
+      "options": [
+        { "value": "logo-above", "label": "Centered above navigation" },
+        { "value": "logo-left", "label": "Left of navigation (classic)" }
+      ],
+      "default": "logo-above"
+    },
+
+    {
+      "type": "header",
+      "content": "Logo Color Override"
+    },
+    {
+      "type": "checkbox",
+      "id": "logo_solid_color_enable",
+      "label": "Enable solid-color logo",
+      "default": false,
+      "info": "Forces the logo to render as a single flat color."
+    },
+    {
+      "type": "color",
+      "id": "logo_solid_color",
+      "label": "Logo color",
+      "default": "#ffffff",
+      "info": "Works on both SVG and raster images."
+    },
+
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "link_list",
+      "id": "mobile_menu",
+      "label": "Mobile menu",
+      "info": "Optional. Uses main menu if not set."
+    },
+    {
+      "type": "range",
+      "id": "nav_spacing_desktop",
+      "label": "Nav link spacing (desktop)",
+      "min": 10,
+      "max": 60,
+      "step": 2,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "nav_spacing_mobile",
+      "label": "Nav link spacing (mobile menu)",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "select",
+      "id": "font_family",
+      "label": "Font family",
+      "options": [
+        { "value": "body", "label": "Body font" },
+        { "value": "heading", "label": "Heading font" }
+      ],
+      "default": "body"
+    },
+    {
+      "type": "range",
+      "id": "nav_font_size_desktop",
+      "label": "Nav font size (desktop)",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "nav_font_size_mobile",
+      "label": "Nav font size (mobile menu)",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "action_font_size_desktop",
+      "label": "Action link font size (desktop)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 14,
+      "unit": "px",
+      "info": "Applies to Login and Sign Up text."
+    },
+
+    {
+      "type": "header",
+      "content": "Element Offsets — Logo"
+    },
+    {
+      "type": "range",
+      "id": "logo_offset_x",
+      "label": "Logo X offset (left/right)",
+      "min": -50,
+      "max": 50,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "logo_offset_y",
+      "label": "Logo Y offset (up/down)",
+      "min": -20,
+      "max": 20,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Element Offsets — Navigation"
+    },
+    {
+      "type": "range",
+      "id": "nav_offset_x",
+      "label": "Nav X offset (left/right)",
+      "min": -50,
+      "max": 50,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "nav_offset_y",
+      "label": "Nav Y offset (up/down)",
+      "min": -20,
+      "max": 20,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Element Offsets — Login"
+    },
+    {
+      "type": "range",
+      "id": "login_offset_x",
+      "label": "Login X offset (left/right)",
+      "min": -50,
+      "max": 50,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "login_offset_y",
+      "label": "Login Y offset (up/down)",
+      "min": -20,
+      "max": 20,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Element Offsets — Cart"
+    },
+    {
+      "type": "range",
+      "id": "cart_offset_x",
+      "label": "Cart X offset (left/right)",
+      "min": -50,
+      "max": 50,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "cart_offset_y",
+      "label": "Cart Y offset (up/down)",
+      "min": -20,
+      "max": 20,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+
+    {
+      "type": "header",
+      "content": "Section Height"
+    },
+    {
+      "type": "checkbox",
+      "id": "section_full_screen",
+      "label": "Full screen height",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "section_height_desktop",
+      "label": "Section height (desktop)",
+      "min": 300,
+      "max": 1000,
+      "step": 10,
+      "default": 700,
+      "unit": "px",
+      "info": "Only used if full screen is off."
+    },
+    {
+      "type": "range",
+      "id": "section_height_mobile",
+      "label": "Section height (mobile)",
+      "min": 250,
+      "max": 800,
+      "step": 10,
+      "default": 500,
+      "unit": "px",
+      "info": "Only used if full screen is off."
+    },
+
+    {
+      "type": "header",
+      "content": "Dynamic Sizing"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_responsive_scaling",
+      "label": "Enable dynamic sizing (desktop)",
+      "info": "Sizes scale smoothly with screen width via clamp().",
+      "default": true
+    },
+
+    {
+      "type": "header",
+      "content": "Overlay"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_strength",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20,
+      "unit": "%"
+    },
+
+    {
+      "type": "header",
+      "content": "Icons"
+    },
+    {
+      "type": "range",
+      "id": "icon_size_desktop",
+      "label": "Icon size (desktop)",
+      "min": 16,
+      "max": 40,
+      "step": 2,
+      "default": 22,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "icon_size_mobile",
+      "label": "Icon size (mobile)",
+      "min": 16,
+      "max": 36,
+      "step": 2,
+      "default": 22,
+      "unit": "px"
+    },
+
+    {
+      "type": "header",
+      "content": "Login Button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_login",
+      "label": "Show login button",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "login_style",
+      "label": "Login display style (desktop)",
+      "options": [
+        { "value": "text", "label": "Text only" },
+        { "value": "icon", "label": "Icon only" },
+        { "value": "text_icon", "label": "Icon and text" }
+      ],
+      "default": "text"
+    },
+    {
+      "type": "text",
+      "id": "login_text",
+      "label": "Login text",
+      "default": "Log in"
+    },
+    {
+      "type": "color",
+      "id": "login_btn_bg",
+      "label": "Login button background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "login_btn_text",
+      "label": "Login button text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "login_btn_hover_bg",
+      "label": "Login button hover background",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "color",
+      "id": "login_btn_hover_text",
+      "label": "Login button hover text color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "login_btn_min_width",
+      "label": "Login button min width",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "default": 0,
+      "unit": "px",
+      "info": "Set to 0 for auto width."
+    },
+    {
+      "type": "range",
+      "id": "login_btn_min_height",
+      "label": "Login button min height",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 0,
+      "unit": "px",
+      "info": "Set to 0 for auto height."
+    },
+    {
+      "type": "range",
+      "id": "login_btn_padding_x",
+      "label": "Login button horizontal padding",
+      "min": 4,
+      "max": 40,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "login_btn_padding_y",
+      "label": "Login button vertical padding",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "login_btn_border_width",
+      "label": "Login button border width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "login_btn_border_color",
+      "label": "Login button border color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "login_btn_border_radius",
+      "label": "Login button corner radius",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 4,
+      "unit": "px"
+    },
+
+    {
+      "type": "header",
+      "content": "Sign Up Button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_signup_button",
+      "label": "Show sign up button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "signup_button_text",
+      "label": "Button text",
+      "default": "Sign up"
+    },
+    {
+      "type": "url",
+      "id": "signup_button_link",
+      "label": "Button link",
+      "info": "Defaults to account registration page if not set."
+    },
+    {
+      "type": "color",
+      "id": "signup_btn_bg",
+      "label": "Sign up button background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "signup_btn_text",
+      "label": "Sign up button text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "signup_btn_hover_bg",
+      "label": "Sign up button hover background",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "color",
+      "id": "signup_btn_hover_text",
+      "label": "Sign up button hover text color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "signup_btn_min_width",
+      "label": "Sign up button min width",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "default": 0,
+      "unit": "px",
+      "info": "Set to 0 for auto width."
+    },
+    {
+      "type": "range",
+      "id": "signup_btn_min_height",
+      "label": "Sign up button min height",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 0,
+      "unit": "px",
+      "info": "Set to 0 for auto height."
+    },
+    {
+      "type": "range",
+      "id": "signup_btn_padding_x",
+      "label": "Sign up button horizontal padding",
+      "min": 4,
+      "max": 40,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "signup_btn_padding_y",
+      "label": "Sign up button vertical padding",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "signup_btn_border_width",
+      "label": "Sign up button border width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "signup_btn_border_color",
+      "label": "Sign up button border color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "signup_btn_border_radius",
+      "label": "Sign up button corner radius",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 4,
+      "unit": "px"
+    },
+
+    {
+      "type": "header",
+      "content": "Cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Show cart icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart_count",
+      "label": "Show cart item count",
+      "default": true
+    },
+
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text / icon color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_hover_color",
+      "label": "Text hover color",
+      "default": "#cccccc"
+    },
+
+    {
+      "type": "header",
+      "content": "Mobile Layout"
+    },
+    {
+      "type": "select",
+      "id": "mobile_hamburger_position",
+      "label": "Hamburger menu icon position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "mobile_menu_position",
+      "label": "Mobile menu slide direction",
+      "options": [
+        { "value": "left", "label": "Slide from left" },
+        { "value": "right", "label": "Slide from right" },
+        { "value": "full", "label": "Full screen" }
+      ],
+      "default": "left"
+    },
+
+    {
+      "type": "header",
+      "content": "Mobile Menu Colors"
+    },
+    {
+      "type": "color",
+      "id": "mobile_menu_bg",
+      "label": "Mobile menu background",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "mobile_menu_text",
+      "label": "Mobile menu text",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PKGD Header",
+      "category": "Header"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["*"],
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

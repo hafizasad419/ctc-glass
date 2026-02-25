@@ -1,0 +1,402 @@
+{% comment %}
+  Wholesale Application Stepper — v3
+  Strict country/state matching, first/last name, email+phone validation, address sanity, PO Box warning.
+{% endcomment %}
+
+{{ 'wholesale-application-stepper.css' | asset_url | stylesheet_tag }}
+
+<section id="wholesale-stepper-{{ section.id }}" class="wholesale-stepper" data-section-id="{{ section.id }}">
+  <div class="wholesale-stepper__wrap">
+
+    <div class="wholesale-stepper__progress-wrap">
+      <div class="wholesale-stepper__progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+        <div class="wholesale-stepper__progress-fill" id="wholesale-progress-fill-{{ section.id }}" style="width: 0%;"></div>
+        <span class="wholesale-stepper__progress-pct" id="wholesale-progress-pct-{{ section.id }}">0%</span>
+      </div>
+      <p class="wholesale-stepper__step-info" id="wholesale-step-info-{{ section.id }}">Step 1 of 6: Country & Business</p>
+    </div>
+
+    <header class="wholesale-stepper__header">
+      <h1 class="wholesale-stepper__title">{{ section.settings.title | default: 'Wholesale Application' }}</h1>
+      <p class="wholesale-stepper__desc">{{ section.settings.description | default: 'Apply for a wholesale account with us.' }}</p>
+    </header>
+
+    <div class="wholesale-stepper__card">
+      <form id="wholesale-form-{{ section.id }}" class="wholesale-form" novalidate>
+
+        <!-- ==================== STEP 1 ==================== -->
+        <div class="wholesale-panel" data-panel="1">
+          <h2 class="wholesale-panel__title">Country of Business</h2>
+          <p class="wholesale-panel__subtitle">Select your country of registration and provide required business details.</p>
+          <div class="wholesale-fields">
+            <div class="wholesale-field">
+              <label for="wholesale-country-{{ section.id }}">Country of Registration <span class="req">*</span></label>
+              <div class="wholesale-country-wrap">
+                <input type="text" id="wholesale-country-{{ section.id }}" class="wholesale-input wholesale-input--search" placeholder="Type to search country..." autocomplete="off" data-required data-list-match="country">
+                <input type="hidden" name="country" id="wholesale-country-hidden-{{ section.id }}">
+                <ul class="wholesale-country-list" id="wholesale-country-list-{{ section.id }}" role="listbox" aria-hidden="true"></ul>
+                <span class="wholesale-country-arrow" aria-hidden="true">&#x25BC;</span>
+              </div>
+            </div>
+            <div id="wholesale-country-fields-{{ section.id }}" class="wholesale-fields wholesale-fields--dynamic"></div>
+            <div class="wholesale-fields wholesale-fields--grid">
+              <div class="wholesale-field">
+                <label for="wholesale-business-name-{{ section.id }}">Legal Business Name <span class="req">*</span></label>
+                <input type="text" id="wholesale-business-name-{{ section.id }}" name="business_name" class="wholesale-input" placeholder="Legal business name" data-required>
+              </div>
+              <div class="wholesale-field">
+                <label for="wholesale-business-type-{{ section.id }}">Business Type <span class="req">*</span></label>
+                <select id="wholesale-business-type-{{ section.id }}" name="business_type" class="wholesale-select" data-required>
+                  <option value="">Select...</option>
+                  <option value="corporate_gifting">Corporate Gifting</option>
+                  <option value="distributor">Distributor</option>
+                  <option value="event">Event</option>
+                  <option value="hotel">Hotel</option>
+                  <option value="importer">Importer</option>
+                  <option value="restaurant">Restaurant / Bar</option>
+                  <option value="retailer">Retailer</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="wholesale-field" id="wholesale-business-type-other-wrap-{{ section.id }}" hidden>
+              <label for="wholesale-business-type-other-{{ section.id }}">Please specify <span class="req">*</span></label>
+              <input type="text" id="wholesale-business-type-other-{{ section.id }}" name="business_type_other" class="wholesale-input" placeholder="Describe your business type">
+            </div>
+            <div class="wholesale-fields wholesale-fields--grid">
+              <div class="wholesale-field">
+                <label for="wholesale-website-{{ section.id }}">Website</label>
+                <input type="url" id="wholesale-website-{{ section.id }}" name="website" class="wholesale-input" placeholder="https://">
+              </div>
+              <div class="wholesale-field">
+                <label for="wholesale-social-{{ section.id }}">Social Media</label>
+                <input type="text" id="wholesale-social-{{ section.id }}" name="social_media" class="wholesale-input" placeholder="@handle or URL">
+              </div>
+            </div>
+            <div class="wholesale-field">
+              <label for="wholesale-referral-{{ section.id }}">How did you hear about us?</label>
+              <select id="wholesale-referral-{{ section.id }}" name="referral_source" class="wholesale-select">
+                <option value="">Select...</option>
+                <option value="google">Google Search</option>
+                <option value="instagram">Instagram</option>
+                <option value="facebook">Facebook</option>
+                <option value="tiktok">TikTok</option>
+                <option value="trade_show">Trade Show / Event</option>
+                <option value="referral">Referral / Word of Mouth</option>
+                <option value="blog">Blog / Article</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="wholesale-field" id="wholesale-referral-other-wrap-{{ section.id }}" hidden>
+              <label for="wholesale-referral-other-{{ section.id }}">Please specify</label>
+              <input type="text" id="wholesale-referral-other-{{ section.id }}" name="referral_source_other" class="wholesale-input" placeholder="Tell us more...">
+            </div>
+          </div>
+          <div class="wholesale-panel__footer">
+            <button type="button" class="wholesale-btn wholesale-btn--primary wholesale-btn--wide" data-action="next">NEXT &raquo;</button>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 2 ==================== -->
+        <div class="wholesale-panel" data-panel="2" hidden>
+          <h2 class="wholesale-panel__title">Contacts</h2>
+          <p class="wholesale-panel__subtitle">Primary and additional contacts for your company.</p>
+          <div class="wholesale-fields">
+            <h3 class="wholesale-fields__group-title">Primary Contact</h3>
+            <div class="wholesale-fields wholesale-fields--grid">
+              <div class="wholesale-field">
+                <label for="wholesale-contact-first-{{ section.id }}">First Name <span class="req">*</span></label>
+                <input type="text" id="wholesale-contact-first-{{ section.id }}" name="contact_first_name" class="wholesale-input" placeholder="First name" data-required>
+              </div>
+              <div class="wholesale-field">
+                <label for="wholesale-contact-last-{{ section.id }}">Last Name <span class="req">*</span></label>
+                <input type="text" id="wholesale-contact-last-{{ section.id }}" name="contact_last_name" class="wholesale-input" placeholder="Last name" data-required>
+              </div>
+            </div>
+            <div class="wholesale-fields wholesale-fields--grid">
+              <div class="wholesale-field">
+                <label for="wholesale-contact-email-{{ section.id }}">Email Address <span class="req">*</span></label>
+                <input type="email" id="wholesale-contact-email-{{ section.id }}" name="contact_email" class="wholesale-input" placeholder="email@company.com" data-required data-validate="email">
+              </div>
+              <div class="wholesale-field">
+                <label for="wholesale-contact-phone-{{ section.id }}">Phone Number <span class="req">*</span></label>
+                <div class="wholesale-phone-wrap">
+                  <div class="wholesale-phone-code-wrap">
+                    <input type="text" id="wholesale-contact-phone-code-{{ section.id }}" name="contact_phone_code" class="wholesale-input wholesale-input--phone-code" value="+1" autocomplete="off" placeholder="+1">
+                    <ul class="wholesale-phone-code-list" aria-hidden="true"></ul>
+                  </div>
+                  <input type="tel" id="wholesale-contact-phone-{{ section.id }}" name="contact_phone" class="wholesale-input wholesale-input--phone-num" placeholder="555 000 0000" data-required data-validate="phone">
+                </div>
+              </div>
+            </div>
+            <div class="wholesale-field">
+              <label for="wholesale-contact-title-{{ section.id }}">Job Title <span class="req">*</span></label>
+              <input type="text" id="wholesale-contact-title-{{ section.id }}" name="contact_title" class="wholesale-input" placeholder="e.g. Purchasing Manager" data-required>
+            </div>
+            <h3 class="wholesale-fields__group-title">Additional Contacts (optional)</h3>
+            <div class="wholesale-additional-contacts" id="wholesale-additional-contacts-{{ section.id }}"></div>
+            <button type="button" class="wholesale-btn wholesale-btn--outline" id="wholesale-add-contact-{{ section.id }}">+ Add Another Contact</button>
+          </div>
+          <div class="wholesale-panel__footer">
+            <button type="button" class="wholesale-btn wholesale-btn--ghost" data-action="back">&larr; BACK</button>
+            <button type="button" class="wholesale-btn wholesale-btn--primary wholesale-btn--wide" data-action="next">NEXT &raquo;</button>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 3 ==================== -->
+        <div class="wholesale-panel" data-panel="3" hidden>
+          <h2 class="wholesale-panel__title">Business & Shipping Address</h2>
+          <p class="wholesale-panel__subtitle">General business and default shipping address. You can specify a different shipping address per order later.</p>
+          <div class="wholesale-fields">
+            <div class="wholesale-field">
+              <label for="wholesale-shipping-country-{{ section.id }}">Country</label>
+              <input type="text" id="wholesale-shipping-country-{{ section.id }}" name="shipping_country" class="wholesale-input" readonly>
+            </div>
+            <div class="wholesale-field">
+              <label for="wholesale-address1-{{ section.id }}">Address Line 1 <span class="req">*</span></label>
+              <input type="text" id="wholesale-address1-{{ section.id }}" name="address1" class="wholesale-input" placeholder="Street address" data-required data-validate="address1">
+            </div>
+            <div class="wholesale-field">
+              <label for="wholesale-address2-{{ section.id }}">Address Line 2</label>
+              <input type="text" id="wholesale-address2-{{ section.id }}" name="address2" class="wholesale-input" placeholder="Apt, suite, etc.">
+            </div>
+            <div class="wholesale-fields wholesale-fields--grid wholesale-fields--grid-3">
+              <div class="wholesale-field">
+                <label for="wholesale-city-{{ section.id }}">City <span class="req">*</span></label>
+                <input type="text" id="wholesale-city-{{ section.id }}" name="city" class="wholesale-input" data-required data-validate="city">
+              </div>
+              <div class="wholesale-field">
+                <label for="wholesale-province-{{ section.id }}">State / Province <span class="req">*</span></label>
+                <div class="wholesale-state-wrap">
+                  <input type="text" id="wholesale-province-{{ section.id }}" name="province" class="wholesale-input wholesale-input--search" placeholder="Type to search..." autocomplete="off" data-required>
+                  <ul class="wholesale-state-list" id="wholesale-province-list-{{ section.id }}" role="listbox" aria-hidden="true"></ul>
+                </div>
+              </div>
+              <div class="wholesale-field">
+                <label for="wholesale-zip-{{ section.id }}">Postal / ZIP Code <span class="req">*</span></label>
+                <input type="text" id="wholesale-zip-{{ section.id }}" name="zip" class="wholesale-input" data-required data-validate="zip">
+              </div>
+            </div>
+            <div class="wholesale-field wholesale-field--warning" id="wholesale-pobox-warn-{{ section.id }}" hidden>
+              <p class="wholesale-warning-text">&#9888; It looks like you entered a PO Box address. Please note that some shipments may not be deliverable to PO Boxes.</p>
+            </div>
+          </div>
+          <div class="wholesale-panel__footer">
+            <button type="button" class="wholesale-btn wholesale-btn--ghost" data-action="back">&larr; BACK</button>
+            <button type="button" class="wholesale-btn wholesale-btn--primary wholesale-btn--wide" data-action="next">NEXT &raquo;</button>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 4 ==================== -->
+        <div class="wholesale-panel" data-panel="4" hidden>
+          <h2 class="wholesale-panel__title">Tax Information</h2>
+          <p class="wholesale-panel__subtitle" id="wholesale-tax-subtitle-{{ section.id }}">Provide tax-related information as required for your region.</p>
+          <div class="wholesale-fields">
+
+            <!-- US-only: tax exempt question -->
+            <div id="wholesale-tax-exempt-section-{{ section.id }}" hidden>
+              <div class="wholesale-field">
+                <label>Are you applying for tax-exempt status? <span class="req">*</span></label>
+                <select id="wholesale-tax-exempt-{{ section.id }}" name="tax_exempt_type" class="wholesale-select" data-required>
+                  <option value="">Select...</option>
+                  <option value="reseller">Yes — I am a reseller with a valid resale certificate</option>
+                  <option value="nonprofit">Yes — I am a 501(c)(3) nonprofit organization</option>
+                  <option value="no">No — I will pay applicable sales tax</option>
+                </select>
+              </div>
+
+              <!-- Reseller fields -->
+              <div id="wholesale-reseller-fields-{{ section.id }}" class="wholesale-fields" hidden>
+                <div class="wholesale-field">
+                  <label>Upload Resale Certificate <span class="req">*</span></label>
+                  <div class="wholesale-file-wrap">
+                    <input type="file" id="wholesale-tax-cert-{{ section.id }}" name="tax_certificate" class="wholesale-file" accept=".pdf,image/*" data-required>
+                    <label for="wholesale-tax-cert-{{ section.id }}" class="wholesale-file-label">Choose File</label>
+                    <span class="wholesale-file-name" id="wholesale-tax-cert-name-{{ section.id }}">No file chosen</span>
+                  </div>
+                  <p class="wholesale-hint">PDF or image (JPG, PNG). Max 20 MB.</p>
+                </div>
+                <div class="wholesale-field">
+                  <label for="wholesale-tax-id-{{ section.id }}">Sales Tax ID <span class="req">*</span></label>
+                  <input type="text" id="wholesale-tax-id-{{ section.id }}" name="tax_id" class="wholesale-input" placeholder="Sales Tax ID" data-required>
+                </div>
+                <div class="wholesale-field">
+                  <label for="wholesale-resale-states-{{ section.id }}">Resale State(s) covered by certificate</label>
+                  <input type="text" id="wholesale-resale-states-{{ section.id }}" name="resale_states" class="wholesale-input" placeholder="e.g. CA, TX, NY">
+                </div>
+                <div class="wholesale-field wholesale-field--warning">
+                  <p class="wholesale-warning-text">&#9888; Please note: Each tax-exempt order may require a brief explanation of the exempt purpose (e.g. "resale in retail store"). Your resale certificate must be valid for the state(s) where products are shipped.</p>
+                </div>
+              </div>
+
+              <!-- Nonprofit fields -->
+              <div id="wholesale-nonprofit-fields-{{ section.id }}" class="wholesale-fields" hidden>
+                <div class="wholesale-field">
+                  <label>Upload 501(c)(3) Determination Letter <span class="req">*</span></label>
+                  <div class="wholesale-file-wrap">
+                    <input type="file" id="wholesale-nonprofit-doc-{{ section.id }}" name="nonprofit_document" class="wholesale-file" accept=".pdf,image/*" data-required>
+                    <label for="wholesale-nonprofit-doc-{{ section.id }}" class="wholesale-file-label">Choose File</label>
+                    <span class="wholesale-file-name" id="wholesale-nonprofit-doc-name-{{ section.id }}">No file chosen</span>
+                  </div>
+                  <p class="wholesale-hint">IRS 501(c)(3) determination letter. PDF or image.</p>
+                </div>
+                <div class="wholesale-field">
+                  <label for="wholesale-ein-{{ section.id }}">EIN (Employer Identification Number) <span class="req">*</span></label>
+                  <input type="text" id="wholesale-ein-{{ section.id }}" name="ein" class="wholesale-input" placeholder="XX-XXXXXXX" data-required>
+                </div>
+              </div>
+
+              <!-- No tax exempt selected -->
+              <div id="wholesale-no-exempt-msg-{{ section.id }}" class="wholesale-field wholesale-field--info" hidden>
+                <p class="wholesale-info-text">No problem! Standard sales tax will apply to your orders. If you obtain tax-exempt status in the future, you can submit your documentation at that time.</p>
+              </div>
+            </div>
+
+            <!-- Non-US: simple optional fields -->
+            <div id="wholesale-tax-intl-section-{{ section.id }}" hidden>
+              <div class="wholesale-fields">
+                <div class="wholesale-field">
+                  <label for="wholesale-tax-id-intl-{{ section.id }}">Tax ID / VAT Number (optional)</label>
+                  <input type="text" id="wholesale-tax-id-intl-{{ section.id }}" name="tax_id_intl" class="wholesale-input" placeholder="VAT, GST, etc.">
+                </div>
+                <div class="wholesale-field">
+                  <label>Business Registration Document (optional)</label>
+                  <div class="wholesale-file-wrap">
+                    <input type="file" id="wholesale-intl-doc-{{ section.id }}" name="intl_document" class="wholesale-file" accept=".pdf,image/*">
+                    <label for="wholesale-intl-doc-{{ section.id }}" class="wholesale-file-label">Choose File</label>
+                    <span class="wholesale-file-name" id="wholesale-intl-doc-name-{{ section.id }}">No file chosen</span>
+                  </div>
+                  <p class="wholesale-hint">Optional: business registration or tax document for your country.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="wholesale-panel__footer">
+            <button type="button" class="wholesale-btn wholesale-btn--ghost" data-action="back">&larr; BACK</button>
+            <button type="button" class="wholesale-btn wholesale-btn--primary wholesale-btn--wide" data-action="next">NEXT &raquo;</button>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 5 ==================== -->
+        <div class="wholesale-panel" data-panel="5" hidden>
+          <h2 class="wholesale-panel__title">Consent</h2>
+          <p class="wholesale-panel__subtitle">Please review and accept the following before submitting.</p>
+          <div class="wholesale-fields">
+            <div class="wholesale-field wholesale-field--checkbox">
+              <label class="wholesale-checkbox-label">
+                <input type="checkbox" id="wholesale-terms-{{ section.id }}" name="terms_accepted" class="wholesale-checkbox" data-required>
+                <span>I agree to the <a href="{{ section.settings.terms_url | default: '#' }}" target="_blank" rel="noopener">Wholesale Terms & Conditions</a></span>
+              </label>
+            </div>
+            <div class="wholesale-field wholesale-field--checkbox">
+              <label class="wholesale-checkbox-label">
+                <input type="checkbox" id="wholesale-final-sale-{{ section.id }}" name="final_sale_ack" class="wholesale-checkbox" data-required>
+                <span>I understand that custom engraved items are final sale.</span>
+              </label>
+            </div>
+          </div>
+          <div class="wholesale-panel__footer">
+            <button type="button" class="wholesale-btn wholesale-btn--ghost" data-action="back">&larr; BACK</button>
+            <button type="button" class="wholesale-btn wholesale-btn--primary wholesale-btn--wide" data-action="next">NEXT &raquo;</button>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 6 ==================== -->
+        <div class="wholesale-panel" data-panel="6" hidden>
+          <h2 class="wholesale-panel__title">Review & Submit</h2>
+          <p class="wholesale-panel__subtitle">Review your application before submitting.</p>
+          <div class="wholesale-review" id="wholesale-review-{{ section.id }}"></div>
+          <div class="wholesale-panel__footer">
+            <button type="button" class="wholesale-btn wholesale-btn--ghost" data-action="back">&larr; BACK</button>
+            <button type="submit" class="wholesale-btn wholesale-btn--primary wholesale-btn--wide" id="wholesale-submit-{{ section.id }}">SUBMIT APPLICATION</button>
+          </div>
+        </div>
+
+      </form>
+
+      <div class="wholesale-panel wholesale-panel--confirm" id="wholesale-confirm-{{ section.id }}" hidden>
+        <div class="wholesale-confirm">
+          <div class="wholesale-confirm__icon">
+            <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" width="64" height="64">
+              <circle cx="26" cy="26" r="25" stroke="#222" stroke-width="2"/>
+              <path d="M15 27l7 7 15-15" stroke="#222" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h2 class="wholesale-confirm__title">Application Submitted</h2>
+          <p class="wholesale-confirm__text">Thank you for applying! Our team will review your application and contact you within 1&ndash;2 business days.</p>
+          <a href="{{ section.settings.education_url | default: '/pages/our-story' }}" class="wholesale-btn wholesale-btn--primary wholesale-btn--wide">Learn More About Our Products</a>
+        </div>
+      </div>
+    </div>
+    <p class="wholesale-stepper__draft-note" id="wholesale-draft-note-{{ section.id }}"></p>
+  </div>
+</section>
+
+<script type="application/json" id="wholesale-config-{{ section.id }}">
+{
+  "sectionId": {{ section.id | json }},
+  "presignEndpoint": {{ section.settings.wholesale_presign_endpoint | default: "" | json }},
+  "submitEndpoint": {{ section.settings.wholesale_submit_endpoint | default: "" | json }}
+}
+</script>
+<script src="{{ 'wholesale-application-stepper.js' | asset_url }}" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    if (typeof window.WholesaleStepper !== 'undefined') {
+      window.WholesaleStepper.init(document.getElementById('wholesale-stepper-{{ section.id }}'));
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Wholesale Application",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Wholesale Application"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Apply for a wholesale account with us."
+    },
+    {
+      "type": "url",
+      "id": "terms_url",
+      "label": "Terms & Conditions URL"
+    },
+    {
+      "type": "url",
+      "id": "education_url",
+      "label": "Education / Products Page URL",
+      "info": "Shown after submission. Defaults to /pages/our-story"
+    },
+    {
+      "type": "header",
+      "content": "API Endpoints"
+    },
+    {
+      "type": "url",
+      "id": "wholesale_presign_endpoint",
+      "label": "Presign Endpoint (S3 Upload)",
+      "info": "AWS API Gateway URL for generating S3 presigned upload URLs"
+    },
+    {
+      "type": "url",
+      "id": "wholesale_submit_endpoint",
+      "label": "Submit Endpoint (Shopify)",
+      "info": "AWS API Gateway URL for submitting applications to Shopify"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wholesale Application"
+    }
+  ]
+}
+{% endschema %}

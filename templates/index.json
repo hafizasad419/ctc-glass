@@ -1,0 +1,444 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "section-slideshow": {
+      "type": "section-slideshow",
+      "blocks": {
+        "21498193-f25c-4806-b4c0-7a3d944005b4": {
+          "type": "video",
+          "settings": {
+            "video_desktop": "shopify://files/videos/Produktion_Linie3_12_11_24.mp4",
+            "video_mobile": "shopify://files/videos/Produktion_Linie3_12_11_24.mp4",
+            "title": "The Proof Is IN THe GLASS",
+            "text": "<p>Chisholm Trail Crafts Glasses (CTC Glasses) are the first to design award-winning glassware based on ABV/Proof for distilled spirits.<br/></p>",
+            "alignment": "bottom-left",
+            "link_title": "Standard Proof Glass",
+            "link": "shopify://products/standard-proof-glass",
+            "link_style": "c-btn c-btn--hollow",
+            "link_title_2": "High Proof Glass",
+            "link_2": "shopify://products/high-proof-glass-for-45-70-abv",
+            "link_style_2": "c-btn c-btn--hollow"
+          }
+        }
+      },
+      "block_order": [
+        "21498193-f25c-4806-b4c0-7a3d944005b4"
+      ],
+      "disabled": true,
+      "settings": {
+        "slideshow_height": "medium",
+        "slideshow_height_mobile": "full-screen",
+        "slideshow_width": "full",
+        "nav_style": "solid-mono",
+        "hide_nav_arrows": true,
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "style": "semi",
+        "text_bg_color": "#262626",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_strength": 0,
+        "text_heading_color": false,
+        "text_border_color": false,
+        "title_size": 4,
+        "section_bottom_margin": true
+      }
+    },
+    "custom_slideshow_KPbLCL": {
+      "type": "custom-slideshow",
+      "blocks": {
+        "video_bM3bBr": {
+          "type": "video",
+          "settings": {
+            "video_desktop": "shopify://files/videos/Produktion_Linie3_12_11_24.mp4",
+            "title": "Video slide",
+            "text": "<p>Use these slides to tell the world about your brand.</p>",
+            "alignment": "left",
+            "content_width_desktop": 560,
+            "content_padding_desktop": 18,
+            "content_x_desktop": 100,
+            "content_y_desktop": 0,
+            "content_width_mobile": 340,
+            "content_padding_mobile": 14,
+            "content_x_mobile": 0,
+            "content_y_mobile": 0,
+            "content_transparency": 30,
+            "link_title": "Shop now",
+            "link": "",
+            "link_style": "c-btn c-btn--hollow",
+            "btn1_x_desktop": 0,
+            "btn1_y_desktop": 0,
+            "link_title_mobile": "Shop now",
+            "link_mobile": "",
+            "link_style_mobile": "c-btn c-btn--hollow",
+            "btn1_x_mobile": 0,
+            "btn1_y_mobile": 0,
+            "link_title_2": "Learn more",
+            "link_2": "",
+            "link_style_2": "c-btn c-btn--primary",
+            "btn2_x_desktop": 0,
+            "btn2_y_desktop": 0,
+            "link_title_2_mobile": "Learn more",
+            "link_2_mobile": "",
+            "link_style_2_mobile": "c-btn c-btn--primary",
+            "btn2_x_mobile": 0,
+            "btn2_y_mobile": 0
+          }
+        }
+      },
+      "block_order": [
+        "video_bM3bBr"
+      ],
+      "name": "Custom Slideshow 1",
+      "settings": {
+        "slideshow_height": "full-screen",
+        "slideshow_height_mobile": "full-screen",
+        "slideshow_width": "full",
+        "nav_style": "solid-brand",
+        "hide_nav_arrows": true,
+        "autoplay": true,
+        "autoplay_speed": 8,
+        "style": "transparent",
+        "text_bg_color": "#212121",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_strength": 10,
+        "text_heading_color": false,
+        "text_border_color": true,
+        "title_size": 3,
+        "section_bottom_margin": false
+      }
+    },
+    "two_feature_tiles_pXyCBw": {
+      "type": "custom-two-feature-tiles",
+      "blocks": {
+        "tile_7NDy7z": {
+          "type": "tile",
+          "settings": {
+            "icon_image": "shopify://shop_images/StandardProofFilled.svg",
+            "title": "STANDARD PROOF GLASS",
+            "subtitle": "(20–45% ABV | 40–90 Proof)",
+            "link": "shopify://products/standard-proof-glass"
+          }
+        },
+        "tile_gmfiPX": {
+          "type": "tile",
+          "settings": {
+            "icon_image": "shopify://shop_images/High_Proof_Glass.svg",
+            "title": "HIGH PROOF GLASS",
+            "subtitle": "(45–70% ABV | 90–140 Proof)",
+            "link": "shopify://products/high-proof-glass-for-45-70-abv"
+          }
+        }
+      },
+      "block_order": [
+        "tile_7NDy7z",
+        "tile_gmfiPX"
+      ],
+      "name": "Two feature tiles",
+      "settings": {
+        "heading": "GLASSWARE MADE TO EXPERIENCE EVERY SIP",
+        "show_divider": true,
+        "reduce_bottom_margin": true,
+        "bg_color": "#ffffff",
+        "text_color": "#111111",
+        "muted_text_color": "#8a8a8a",
+        "divider_color": "#111111",
+        "icon_color": "#111111",
+        "max_width": 900,
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "inner_padding_x_desktop": 20,
+        "heading_size_desktop": 18,
+        "tile_gap_desktop": 40,
+        "tile_max_width_desktop": 520,
+        "icon_frame_width_desktop": 260,
+        "icon_frame_height_desktop": 260,
+        "tile_title_size_desktop": 16,
+        "tile_subtitle_size_desktop": 14,
+        "title_subtitle_gap_desktop": 2,
+        "text_block_min_height_desktop": 90,
+        "mobile_columns": "2",
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "inner_padding_x_mobile": 16,
+        "heading_size_mobile": 15,
+        "tile_gap_mobile": 26,
+        "icon_frame_width_mobile": 220,
+        "icon_frame_height_mobile": 120,
+        "tile_title_size_mobile": 11,
+        "tile_subtitle_size_mobile": 10,
+        "title_subtitle_gap_mobile": 2,
+        "text_block_min_height_mobile": 0
+      }
+    },
+    "section_image_compare_ydzdhe": {
+      "type": "section-image-compare",
+      "blocks": {
+        "feature_NdmN3J": {
+          "type": "feature",
+          "settings": {
+            "icon": "icon-crypto-currency-bitcoin-circle",
+            "svg-code": "<!--?xml version=\"1.0\" encoding=\"UTF-8\"?-->\n<svg id=\"Layer_1\" data-name=\"Layer 1\" xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 83.77 99.85\">\n  <path d=\"M67.8,2.89v7.56c0,.41-.9,1.56-1.32,1.56h-10.92v11.16c0,.57-2.95,5.28-3.35,6.24,1.04.91,2.88-.42,3.3,1.49.21.94.19,8.62-.06,9.44-.63,2.07-5.37.06-6.74,1.42l-5.33,7.87-.02,4.82,39.54,17.7c.35.27.64.47.73.95.17.91.17,6.75,0,7.67-.05.25-.14.46-.33.63l-39.98,18.1c-1.17.63-1.92.34-3.04-.07-12.94-4.75-25.83-12.38-38.81-17.35-.55-.28-1.22-.63-1.34-1.3-.17-.91-.17-6.75,0-7.67.09-.48.38-.68.73-.95l38.48-17.2c1.88-.78.91-3.65,1.05-5.31l-5.33-7.87c-1.37-1.36-6.11.66-6.74-1.42-.25-.82-.26-8.5-.06-9.44.35-1.59,1.63-.98,2.71-1.13.32-.04.43.12.36-.36-.19-1.27-3.12-5.59-3.12-6.24v-11.16h-10.92c-.28,0-1.32-1.04-1.32-1.32V2.89h-7.8c-.89,0-1.68-2.66.71-2.89h66.27c2.13.28,1.19,2.89.47,2.89h-7.8ZM22.2,8.89V3.25c-.68-.44-2.45-.62-3.12,0v5.64h3.12ZM28.2,8.89V3.25c-.36-.57-2.77-.49-3.02-.14v5.55s3.02.23,3.02.23ZM34.2,2.89h-2.88v6h2.88V2.89ZM37.32,8.89l3.02-.22V3.12c-.24-.35-2.63-.44-3.02.14v5.64ZM46.44,8.89V3.25c0-.48-2.8-.42-3.12,0v5.64h3.12ZM52.44,2.89h-2.88v6h2.88V2.89ZM55.56,2.89v6h2.88s.13-5.78.13-5.78l-3.01-.22ZM64.68,8.89V3.25c-.65-.57-2.44-.58-3.12,0v5.64h3.12ZM52.44,12.01h-21.12v9.12h21.12v-9.12ZM50.88,24.01c-4.48-.65-12.4,0-17.28,0-.23,0-1.3.12-1.31.36.75.87,2.18,5.1,3.04,5.36.22.07.44.04.66.06,3.89.39,8.48-.28,12.45-.06.86-.26,2.29-4.49,3.04-5.36.02-.07-.53-.35-.6-.36ZM52.44,32.65h-21.12v5.76c.23-.19.45,0,.6,0h20.52v-5.76ZM40.44,69.73v-11.52l-.49-.26-34.31,15.38,35.51,16.09,1.06.11,35.9-16.2-34.8-15.48v12.12c1.33.67,3.56.96,4.02,2.7,1.42,5.33-12.22,5.55-10.93,0,.32-1.39,2.44-2.26,3.73-2.38.05-.04.29-.47.3-.55ZM80.52,75.85l-38.75,17.06L3.24,75.85v3.48l38.72,17.35,38.56-17.35v-3.48Z\"></path>\n  <path d=\"M51.17,71.83c1.56-.35,5.91-.26,4.74,2.34-.46,1.02-4.48.94-5.34.55-1.34-.62-.77-2.59.59-2.89Z\"></path>\n  <path d=\"M27.56,74.34c-.69-.93,0-2.19,1.11-2.46,1.7-.41,5.54-.52,4.76,2.12-.4,1.37-5.27,1.15-5.87.34Z\"></path>\n  <path d=\"M49.92,64.44c.76,0,1.51.71,1.56,1.47.09,1.47-4.2,5.09-5,2.33-.38-1.33,2.47-3.8,3.44-3.8Z\"></path>\n  <path d=\"M32.34,64.87c1.53-1.52,4.18,1.56,4.68,2.9-.38,1.63-1.47,1.98-2.83,1.01-.95-.68-3.03-2.75-1.85-3.91Z\"></path>\n</svg>",
+            "title": "3D Galvo UV Engraving",
+            "text": "<p>We engrave every piece using some of the most advanced laser engraving technology available delivering ultra-clean lines, crisp detail, and consistent results from the first glass to the hundredth.</p>"
+          }
+        },
+        "feature_bRgp6F": {
+          "type": "feature",
+          "settings": {
+            "icon": "icon-award-trophy-star-1",
+            "svg-code": "<!--?xml version=\"1.0\" encoding=\"UTF-8\"?-->\n<svg id=\"Layer_1\" data-name=\"Layer 1\" xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 405.69 351.81\">\n  <defs>\n    <style>\n      .cls-1 {\n        font-family: Bahnschrift-Bold, Bahnschrift;\n        font-size: 18px;\n        font-variation-settings: 'wght' 700, 'wdth' 100;\n        font-weight: 700;\n      }\n    </style>\n  </defs>\n  <path d=\"M154.85,39.84C231.74-31.02,355.48-3.75,394.59,93.06c45.6,112.88-56.57,229.32-174.49,200.65-114.47-27.83-152.24-173.72-65.26-253.88ZM248.57,6.63c-125.04,7.67-181.31,160.51-89.73,246.51,78.18,73.41,207.77,35.58,234.96-67.61C418.25,92.75,344.61.74,248.57,6.63Z\"></path>\n  <path d=\"M130.41,324.16c.08,1.21,1.82,1.15,2.69,2.18,2.04,2.4,1.06,5.27-2.13,5.2-2.21-2.02-11.54-7.29-11.54-10,0-1.57,10.35-9.78,11.49-9.95,1.65-.25,3.47,1.35,3.27,3.17-.26,2.47-2.93,2.46-3.78,4.16h251.64c-3.1-2.36-5.98-6.24-.51-7.3,1.7,1.36,11.76,7.83,11.81,9.15.15,4.15-8.95,7.88-11.81,10.78-5.33-2.3-2.66-4.62.52-7.39h-251.64Z\"></path>\n  <path d=\"M63.08,38.05v222.38c1.41-.31,1.64-2.33,2.58-3.06,1.89-1.46,5.19.02,4.82,2.52-.1.64-6.74,10.11-7.37,10.67-1.55,1.39-3.22,1.76-4.89.34-.47-.4-6.89-9.67-7.01-10.28-.61-3.01,1.83-5.14,4.45-2.88,1.02.88.98,2.59,2.18,2.68V38.05c-1.94,3.55-7.58,4.79-6.76-.34.23-1.4,8.07-11.38,9.38-11.38,1.79,0,9.84,10.62,10,12.23.4,4.04-5.9,2.14-7.38-.5Z\"></path>\n  <g>\n    <path d=\"M185.61,110.54v21.69h-10.59v-21.69l-16.55-34.52h11.1l10.75,24.2,10.75-24.2h11.1l-16.55,34.52Z\"></path>\n    <path d=\"M214.24,130.24c-3.11-1.71-5.51-4.14-7.21-7.27s-2.55-6.76-2.55-10.88v-15.93c0-4.12.85-7.75,2.55-10.88s4.1-5.55,7.21-7.27c3.11-1.71,6.69-2.57,10.77-2.57s7.66.86,10.77,2.57,5.51,4.14,7.21,7.27,2.55,6.76,2.55,10.88v15.93c0,4.12-.85,7.75-2.55,10.88s-4.1,5.55-7.21,7.27-6.69,2.57-10.77,2.57-7.66-.86-10.77-2.57ZM230.03,121c1.44-.81,2.56-1.97,3.34-3.46s1.18-3.22,1.18-5.18v-16.47c0-1.96-.39-3.69-1.18-5.18s-1.9-2.65-3.34-3.46c-1.44-.81-3.12-1.22-5.03-1.22s-3.58.41-5.03,1.22c-1.44.81-2.56,1.97-3.34,3.46s-1.18,3.22-1.18,5.18v16.47c0,1.96.39,3.69,1.18,5.18s1.9,2.65,3.34,3.46c1.44.81,3.12,1.22,5.03,1.22s3.58-.41,5.03-1.22Z\"></path>\n    <path d=\"M263.82,130.36c-3.07-1.64-5.4-4.02-7-7.15-1.6-3.13-2.4-6.9-2.4-11.31v-35.88h10.59v36.15c0,3.22.86,5.72,2.59,7.5s4.16,2.67,7.31,2.67,5.62-.89,7.36-2.67,2.61-4.28,2.61-7.5v-36.15h10.59v35.88c0,4.41-.81,8.18-2.42,11.31s-3.96,5.52-7.04,7.15c-3.08,1.64-6.79,2.46-11.11,2.46s-8.03-.82-11.09-2.46Z\"></path>\n    <path d=\"M306.3,75.98h10.59v56.25h-10.59v-56.25ZM310.51,99.41h19.56c1.08,0,2.04-.27,2.86-.81.82-.54,1.46-1.31,1.91-2.32.45-1,.69-2.16.71-3.48,0-1.31-.23-2.47-.68-3.48-.45-1-1.09-1.78-1.91-2.32-.83-.54-1.79-.81-2.9-.81h-19.56v-10.21h20.41c3.09,0,5.81.7,8.16,2.09,2.34,1.39,4.16,3.36,5.45,5.9,1.29,2.54,1.93,5.48,1.93,8.83s-.64,6.29-1.93,8.83c-1.29,2.54-3.11,4.5-5.47,5.9-2.36,1.39-5.07,2.09-8.14,2.09h-20.41v-10.21ZM322.34,107.88l11.33-1.78,15.15,26.13h-12.83l-13.65-24.35Z\"></path>\n    <path d=\"M165.18,171.03h10.59v56.21h-10.59v-56.21ZM169.9,217.03h32.94v10.21h-32.94v-10.21Z\"></path>\n    <path d=\"M217.62,225.25c-3.11-1.71-5.51-4.14-7.21-7.27-1.7-3.13-2.55-6.76-2.55-10.88v-15.93c0-4.12.85-7.75,2.55-10.88,1.7-3.13,4.1-5.55,7.21-7.27,3.11-1.71,6.69-2.57,10.77-2.57s7.66.86,10.77,2.57,5.51,4.14,7.21,7.27c1.7,3.13,2.55,6.76,2.55,10.88v15.93c0,4.12-.85,7.75-2.55,10.88-1.7,3.13-4.1,5.55-7.21,7.27s-6.69,2.57-10.77,2.57-7.66-.86-10.77-2.57ZM233.41,216.01c1.44-.81,2.56-1.97,3.34-3.46.79-1.5,1.18-3.22,1.18-5.18v-16.47c0-1.96-.39-3.69-1.18-5.18-.79-1.49-1.9-2.65-3.34-3.46-1.44-.81-3.12-1.22-5.03-1.22s-3.58.41-5.03,1.22-2.56,1.97-3.34,3.46c-.79,1.5-1.18,3.22-1.18,5.18v16.47c0,1.96.39,3.69,1.18,5.18.79,1.49,1.9,2.65,3.34,3.46,1.44.81,3.12,1.22,5.03,1.22s3.58-.41,5.03-1.22Z\"></path>\n    <path d=\"M298.55,195.81v10.98c0,4.18-.84,7.85-2.53,11.04-1.69,3.18-4.08,5.64-7.17,7.38s-6.68,2.61-10.75,2.61-7.71-.82-10.84-2.46c-3.13-1.64-5.55-3.95-7.27-6.94-1.71-2.99-2.57-6.46-2.57-10.4v-16.58c0-4.18.84-7.85,2.53-11.02s4.08-5.63,7.17-7.36c3.09-1.74,6.67-2.61,10.75-2.61,3.35,0,6.44.69,9.28,2.07,2.83,1.38,5.2,3.33,7.09,5.86,1.89,2.53,3.18,5.45,3.85,8.78h-11.44c-.39-1.19-1.02-2.21-1.91-3.07-.89-.86-1.93-1.52-3.13-1.97-1.2-.45-2.44-.68-3.73-.68-1.88,0-3.54.41-4.97,1.24-1.43.83-2.54,2-3.33,3.52s-1.18,3.27-1.18,5.26v16.58c0,1.75.4,3.3,1.2,4.64.8,1.34,1.93,2.37,3.4,3.09,1.47.72,3.17,1.08,5.1,1.08s3.58-.39,5.01-1.18c1.43-.79,2.53-1.93,3.31-3.42.77-1.49,1.16-3.26,1.16-5.3v-.93h-8.5v-10.21h19.48Z\"></path>\n    <path d=\"M316.82,225.25c-3.11-1.71-5.51-4.14-7.21-7.27-1.7-3.13-2.55-6.76-2.55-10.88v-15.93c0-4.12.85-7.75,2.55-10.88,1.7-3.13,4.1-5.55,7.21-7.27s6.69-2.57,10.77-2.57,7.66.86,10.77,2.57c3.11,1.71,5.51,4.14,7.21,7.27,1.7,3.13,2.55,6.76,2.55,10.88v15.93c0,4.12-.85,7.75-2.55,10.88-1.7,3.13-4.1,5.55-7.21,7.27-3.11,1.71-6.69,2.57-10.77,2.57s-7.66-.86-10.77-2.57ZM332.61,216.01c1.44-.81,2.56-1.97,3.34-3.46.79-1.5,1.18-3.22,1.18-5.18v-16.47c0-1.96-.39-3.69-1.18-5.18-.79-1.49-1.9-2.65-3.34-3.46s-3.12-1.22-5.03-1.22-3.58.41-5.03,1.22-2.56,1.97-3.34,3.46c-.79,1.5-1.18,3.22-1.18,5.18v16.47c0,1.96.39,3.69,1.18,5.18.79,1.49,1.9,2.65,3.34,3.46,1.44.81,3.12,1.22,5.03,1.22s3.58-.41,5.03-1.22Z\"></path>\n  </g>\n  <text class=\"cls-1\" transform=\"translate(0 161.06)\"><tspan x=\"0\" y=\"0\">40mm</tspan></text>\n  <text class=\"cls-1\" transform=\"translate(230.89 346.94)\"><tspan x=\"0\" y=\"0\">40mm</tspan></text>\n</svg>",
+            "title": "Logo Sizing",
+            "text": "<p>All submitted logos are converted to black-and-white (black engraves) and recreated as an SVG to preserve quality. Each logo is then sized to approximately 35–40 mm tall and 35–40 mm wide.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "feature_NdmN3J",
+        "feature_bRgp6F"
+      ],
+      "name": "Before/after image slider",
+      "settings": {
+        "title": "Custom Engraving Available",
+        "desc": "",
+        "image_ratio": "natural",
+        "image_ratio_mobile": "natural",
+        "image_1": "shopify://shop_images/SideBySide_Engraved.jpg",
+        "image_1_heading": "Before",
+        "image_2": "shopify://shop_images/SideBySide.jpg",
+        "image_2_heading": "After",
+        "heading_alignment": "center",
+        "feature_position": "right",
+        "label_style": "overlay",
+        "container": "small",
+        "handle_start": 40,
+        "handle_style": "solid",
+        "color_bg": "rgba(0,0,0,0)",
+        "color_text": "rgba(0,0,0,0)",
+        "handle_color": "#8b8b8b",
+        "color_default_heading": false,
+        "color_default_border": true,
+        "divider_top": false,
+        "divider_bottom": false,
+        "feature_heading_size": 3,
+        "feature_heading_style": "body",
+        "feature_icon_size": 8,
+        "section_link_title": "View all",
+        "section_link_link": "",
+        "section_link_style": "link link--arrow",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "section_bottom_margin": true
+      }
+    },
+    "section_custom_6E3VEq": {
+      "type": "section-custom",
+      "blocks": {
+        "text_Lj3JYj": {
+          "type": "text",
+          "settings": {
+            "title": "WHOLESALE CLIENTS",
+            "text": "",
+            "align": "center",
+            "width": "1/1"
+          }
+        }
+      },
+      "block_order": [
+        "text_Lj3JYj"
+      ],
+      "name": "Custom content",
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "section-bottom-margin": true
+      }
+    },
+    "section_scrolling_logos_hGqjE6": {
+      "type": "section-scrolling-logos",
+      "blocks": {
+        "logo_fF7dr6": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/The_Tequila_Report.png",
+            "image_scale": 50,
+            "link": ""
+          }
+        },
+        "logo_je88Hi": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Southern_Ontario_Sippers.png",
+            "image_scale": 50,
+            "link": ""
+          }
+        },
+        "logo_egxMx7": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Roasted_Spirit_Barrel_Club.png",
+            "image_scale": 50,
+            "link": ""
+          }
+        },
+        "logo_VJppT4": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/El_Ateo.png",
+            "image_scale": 50,
+            "link": ""
+          }
+        },
+        "logo_Timeep": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Tesoro_Azteca_Tequila.png",
+            "image_scale": 50,
+            "link": ""
+          }
+        },
+        "logo_BzmNac": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/CondesaRestaurante.png",
+            "image_scale": 50,
+            "link": ""
+          }
+        },
+        "logo_9bakkp": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/TequilaCabal.png",
+            "image_scale": 50,
+            "link": ""
+          }
+        },
+        "logo_CyjFPP": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/TequilaAlmatitan.png",
+            "image_scale": 50,
+            "link": ""
+          }
+        },
+        "logo_caMdUT": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/LostLoreTequila.png",
+            "image_scale": 50,
+            "link": ""
+          }
+        },
+        "logo_eNNgYi": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/TequilaPartida.png",
+            "image_scale": 50,
+            "link": ""
+          }
+        },
+        "logo_UcBK8J": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/VivaMexico.png",
+            "image_scale": 50,
+            "link": ""
+          }
+        },
+        "logo_xVEnJX": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/PKGD.png",
+            "image_scale": 50,
+            "link": ""
+          }
+        },
+        "logo_NpckpY": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/El_Bandido_Yankee.png",
+            "image_scale": 50,
+            "link": ""
+          }
+        },
+        "logo_iUckXT": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/ElGranLegadoDeVidaTequila.png",
+            "image_scale": 50,
+            "link": ""
+          }
+        },
+        "logo_PikMNd": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/AgaveSocialClub.png",
+            "image_scale": 50,
+            "link": ""
+          }
+        },
+        "logo_zkczyz": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Aston_Martin_F1.png",
+            "image_scale": 50,
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_fF7dr6",
+        "logo_je88Hi",
+        "logo_egxMx7",
+        "logo_VJppT4",
+        "logo_Timeep",
+        "logo_BzmNac",
+        "logo_9bakkp",
+        "logo_CyjFPP",
+        "logo_caMdUT",
+        "logo_eNNgYi",
+        "logo_UcBK8J",
+        "logo_xVEnJX",
+        "logo_NpckpY",
+        "logo_iUckXT",
+        "logo_PikMNd",
+        "logo_zkczyz"
+      ],
+      "custom_css": [],
+      "name": "Scrolling logos",
+      "settings": {
+        "scroll_direction": "rtl",
+        "scroll_style": "auto",
+        "scroll_speed": 2,
+        "logo_spacing_desktop": 4,
+        "logo_size_desktop": 4,
+        "logo_spacing_mobile": 4,
+        "logo_size_mobile": 4,
+        "color_bg": "#ffffff",
+        "opacity": 100,
+        "divider_top": false,
+        "divider_bottom": false,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "section_bottom_margin": false
+      }
+    }
+  },
+  "order": [
+    "section-slideshow",
+    "custom_slideshow_KPbLCL",
+    "two_feature_tiles_pXyCBw",
+    "section_image_compare_ydzdhe",
+    "section_custom_6E3VEq",
+    "section_scrolling_logos_hGqjE6"
+  ]
+}

@@ -1,0 +1,531 @@
+{
+  "sections": {
+    "34a36adf-1247-4229-adba-d56f4ca4cbca": {
+      "type": "section-announcement-bar",
+      "blocks": {
+        "template--14792088944727__34a36adf-1247-4229-adba-d56f4ca4cbca-168122662997d0b7f6-0": {
+          "type": "announcement",
+          "settings": {
+            "icon": "icon-award-trophy-star-1",
+            "svg-code": "",
+            "text": "Shapeshifter voted  'Beer of The Year' at the Good Ale awards",
+            "text_link": "Buy now",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "template--14792088944727__34a36adf-1247-4229-adba-d56f4ca4cbca-168122662997d0b7f6-0"
+      ],
+      "settings": {
+        "close_icon": false,
+        "carousel_desktop": false,
+        "auto_carousel": true,
+        "carousel_speed": 8,
+        "message_color_bg": "#f2f2f2",
+        "message_color_text": "#000000",
+        "divider_top": false,
+        "divider_bottom": false,
+        "text_size_desktop": 2,
+        "text_size_mobile": 1,
+        "text_style": "body",
+        "text_bold": false,
+        "text_capitalize": false,
+        "text_letter_spacing": 0,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "section_bottom_margin": true
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "countdown_wtjjdt": {
+          "type": "countdown",
+          "settings": {
+            "column": "primary",
+            "text": "<p>Order today - brewing soon!</p>",
+            "countdown_year": "none",
+            "countdown_month": "none",
+            "countdown_day": "none",
+            "countdown_hour": "none",
+            "countdown_minute": "00",
+            "countdown_completion": "zero",
+            "countdown_completion_message": "<p>The wait is over! Order today</p>",
+            "text_size": 8,
+            "text_size_mobile": 7,
+            "text_style": "heading",
+            "text_bold": false,
+            "divider_style": "colon",
+            "divider_gap": 8,
+            "show_labels": true,
+            "bg_color": "#fef7d7",
+            "content_color": "#212121",
+            "overlay_color": "#000000",
+            "show_border": false,
+            "overlay_strength": 10
+          }
+        },
+        "labels_hJicpr": {
+          "type": "labels",
+          "settings": {
+            "hide_discount_label": false,
+            "hide_sold_out_label": false,
+            "hide_other_labels": true,
+            "show_label_border": false
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "title_size": 2,
+            "title_size_mobile": 2
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "emphasize": false,
+            "price_label_discount": false,
+            "price_label_discount_type": "text",
+            "price_label_discount_color": "#c00000",
+            "price_label_text_discount_color": "#ffffff",
+            "show_label_border": false
+          }
+        },
+        "callout_3XAehe": {
+          "type": "callout",
+          "settings": {
+            "column": "primary",
+            "icon": "icon-warehouse-cart-package-ribbon-1",
+            "svg-code": "",
+            "icon_size": 1,
+            "title": "",
+            "title_bold": true,
+            "text": "<p>Pre-order today — beer delivered in six to eight weeks.</p>",
+            "color_bg": "#ffffff",
+            "color_text": "#686868",
+            "show_border": true
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "product_variant_style": "swatches-buttons",
+            "popup_enable": false,
+            "popup_trigger": "Size\nGröße\nTaille\nTaglia\nTalla",
+            "popup_label": "Size guide",
+            "popup_content": ""
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_gift_card_recipient": true,
+            "enable_payment_button": false
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "column": "primary",
+            "align": "center"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "column": "secondary",
+            "title": "Description",
+            "display_collapsible_tab": false,
+            "open": false,
+            "icon": "none",
+            "icon_size": 2,
+            "color_icon": "#212121",
+            "svg-code": ""
+          }
+        },
+        "tab_BdRcMm": {
+          "type": "tab",
+          "settings": {
+            "column": "secondary",
+            "title": "Collapsible tab",
+            "icon": "icon-check-circle-1",
+            "icon_size": 2,
+            "color_icon": "rgba(0,0,0,0)",
+            "svg-code": "",
+            "text": "",
+            "image_width": 1000,
+            "align": "center",
+            "link": "",
+            "tab_content": "",
+            "use_tab_content_heading": true,
+            "open": false
+          }
+        },
+        "tab_cFTrUL": {
+          "type": "tab",
+          "settings": {
+            "column": "secondary",
+            "title": "Collapsible tab",
+            "icon": "icon-check-circle-1",
+            "icon_size": 2,
+            "color_icon": "rgba(0,0,0,0)",
+            "svg-code": "",
+            "text": "",
+            "image_width": 1000,
+            "align": "center",
+            "link": "",
+            "tab_content": "",
+            "use_tab_content_heading": true,
+            "open": false
+          }
+        },
+        "80f6d6b7-c6ae-4191-8e3b-9800d18cff25": {
+          "type": "complementary-products",
+          "settings": {
+            "heading": "Don't forget these",
+            "heading_size": 1,
+            "display_collapsible_tab": false,
+            "collapsible_tab_open": false,
+            "product_list_limit": 10,
+            "image_size": "1:1",
+            "image_fit": true,
+            "hide_labels": true,
+            "enable_quick_shop": true
+          }
+        },
+        "trust_MDYJ3N": {
+          "type": "trust",
+          "settings": {
+            "column": "secondary",
+            "heading": "Shop with confidence",
+            "heading_size": 2,
+            "show_payment_icons": true,
+            "color_bg": "#f2f2f2",
+            "color_text": "#131313",
+            "color_icon": "#131313",
+            "content_heading_color": false,
+            "show_border": false,
+            "columns_desktop": "2",
+            "icon_size": 1,
+            "spacing": 1,
+            "text_bold": false,
+            "text_1": "Fast shipping",
+            "icon_1": "icon-shipment-package",
+            "svg-code_1": "",
+            "text_2": "Easy exchanges",
+            "icon_2": "icon-keyboard-arrow-return",
+            "svg-code_2": "",
+            "text_3": "Trusted reviews",
+            "icon_3": "icon-shield-check",
+            "svg-code_3": "",
+            "text_4": "Fresh ingredients",
+            "icon_4": "icon-ecology-leaf",
+            "svg-code_4": "",
+            "text_5": "Price guarantee",
+            "icon_5": "icon-award-ribbon-star-1",
+            "svg-code_5": "",
+            "text_6": "",
+            "icon_6": "icon-love-it",
+            "svg-code_6": ""
+          }
+        }
+      },
+      "block_order": [
+        "countdown_wtjjdt",
+        "labels_hJicpr",
+        "title",
+        "price",
+        "callout_3XAehe",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "share",
+        "description",
+        "tab_BdRcMm",
+        "tab_cFTrUL",
+        "80f6d6b7-c6ae-4191-8e3b-9800d18cff25",
+        "trust_MDYJ3N"
+      ],
+      "settings": {
+        "style": "clean",
+        "style_clean_mobile": true,
+        "enable_sticky_content": true,
+        "container": "large",
+        "show_breadcrumbs": true,
+        "breadcrumbs_align": "center",
+        "product_image_ratio": "1:1",
+        "product_image_fit": false,
+        "enable_product_image_rounded_corners": true,
+        "gallery_active_variant_media_only": false,
+        "enable_zoom": true,
+        "enable_video_autoplay": false,
+        "enable_video_looping": true,
+        "gallery_column_width": 60,
+        "gallery_column_position": "left",
+        "gallery_style_desktop": "carousel",
+        "gallery_style_mobile": "carousel",
+        "gallery_grid_items_per_row_top": 1,
+        "gallery_grid_items_per_row": 2,
+        "gallery_grid_items_spacing": 4,
+        "gallery_grid_items_load_more": false,
+        "gallery_grid_items_load_more_rows": 2,
+        "gallery_carousel_navigation_type": "thumbnails",
+        "enable_gallery_next_image_preview_mobile": true,
+        "enable_gallery_arrows": false,
+        "thumbnails_position": "bottom",
+        "thumbnails_ratio": "1:1",
+        "thumbnails_size_desktop": 5,
+        "thumbnails_size_mobile": 5,
+        "thumbnails_show_border": false
+      }
+    },
+    "9904a28f-6381-41fe-96eb-d4a73d60f0a0": {
+      "type": "section-testimonials",
+      "blocks": {
+        "template--16580692508926__9904a28f-6381-41fe-96eb-d4a73d60f0a0-1666784019a14d8867-2": {
+          "type": "text",
+          "settings": {
+            "media": "x",
+            "svg-code": "",
+            "image_round": true,
+            "text": "<p>\"Always a great day when I get a new package from my favourite brewery. The new recipe Session IPA is stunning. Thanks guys, you totally rock!\"</p>",
+            "name": "Jimmy Gilzean",
+            "source": "X"
+          }
+        },
+        "template--16580692508926__9904a28f-6381-41fe-96eb-d4a73d60f0a0-1666784019a14d8867-0": {
+          "type": "text",
+          "settings": {
+            "media": "instagram",
+            "svg-code": "",
+            "image_round": true,
+            "text": "<p>\"Oh man! I am so happy with my latest beer delivery. Totally delicious, responsibly sourced and cool packaging too. I shall be back next payday for more!\"</p>",
+            "name": "Brett Smith",
+            "source": "Instagram"
+          }
+        },
+        "template--16580692508926__9904a28f-6381-41fe-96eb-d4a73d60f0a0-1666784019a14d8867-1": {
+          "type": "text",
+          "settings": {
+            "media": "instagram",
+            "svg-code": "",
+            "image_round": true,
+            "text": "<p>\"I must say your customer service is really excellent. No quibbles when I ordered the wrong beer. Easy and painless to return and replace. Thanks!\"</p>",
+            "name": "Tor Davies",
+            "source": "Instagram"
+          }
+        }
+      },
+      "block_order": [
+        "template--16580692508926__9904a28f-6381-41fe-96eb-d4a73d60f0a0-1666784019a14d8867-2",
+        "template--16580692508926__9904a28f-6381-41fe-96eb-d4a73d60f0a0-1666784019a14d8867-0",
+        "template--16580692508926__9904a28f-6381-41fe-96eb-d4a73d60f0a0-1666784019a14d8867-1"
+      ],
+      "settings": {
+        "title": "They love us",
+        "desc": "",
+        "heading_alignment": "center",
+        "autoplay": true,
+        "autoplay_speed": 8,
+        "style_desktop": "featured-grid",
+        "desktop_carousel": true,
+        "mobile_carousel": true,
+        "section_link_title": "View all",
+        "section_link_link": "",
+        "section_link_style": "link link--arrow",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "af1e6c23-5338-467c-bee9-b9d9b3d9c22a": {
+      "type": "section-image-grid",
+      "blocks": {
+        "template--14778633322581__af1e6c23-5338-467c-bee9-b9d9b3d9c22a-1680270173f8db9315-0": {
+          "type": "image",
+          "settings": {
+            "text_border_color": true,
+            "title": "From brewery to you",
+            "text": "We have no layers of retail stores or distributors so everything we make goes directly to you at the best price.",
+            "link": "",
+            "text_alignment": "bottom"
+          }
+        },
+        "template--14778633322581__af1e6c23-5338-467c-bee9-b9d9b3d9c22a-1680270173f8db9315-3": {
+          "type": "image",
+          "settings": {
+            "text_border_color": true,
+            "title": "Fresher than fresh",
+            "text": "Where possible we will always use locally grown ingredients. Good for the taste, good for the planet.",
+            "link": "",
+            "text_alignment": "bottom"
+          }
+        },
+        "template--14778633322581__af1e6c23-5338-467c-bee9-b9d9b3d9c22a-1680270173f8db9315-1": {
+          "type": "text",
+          "settings": {
+            "title": "What is the real cost?",
+            "text": "<p>Everything humans make has an impact on the environment. Learn more about our policies and social responsibility plans.</p>",
+            "link_text": "Learn more",
+            "link": "",
+            "bg_color": "#fef7d7",
+            "text_color": "#131313",
+            "text_heading_color": false,
+            "text_border_color": true
+          }
+        },
+        "02ff3b33-5681-478f-8b86-8267c2a8ba04": {
+          "type": "image",
+          "settings": {
+            "text_border_color": true,
+            "title": "Made with care",
+            "text": "Everything we create is made to last with minimal impact on the environment. And maximum taste.",
+            "link": "",
+            "text_alignment": "bottom"
+          }
+        }
+      },
+      "block_order": [
+        "template--14778633322581__af1e6c23-5338-467c-bee9-b9d9b3d9c22a-1680270173f8db9315-0",
+        "template--14778633322581__af1e6c23-5338-467c-bee9-b9d9b3d9c22a-1680270173f8db9315-3",
+        "template--14778633322581__af1e6c23-5338-467c-bee9-b9d9b3d9c22a-1680270173f8db9315-1",
+        "02ff3b33-5681-478f-8b86-8267c2a8ba04"
+      ],
+      "settings": {
+        "featured": true,
+        "section_height": 450,
+        "section_height_mobile": 350,
+        "width": "large",
+        "overlay_color": "#000000",
+        "overlay_strength": 30,
+        "button_style": "c-btn c-btn--hollow",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "section_bottom_margin": false
+      }
+    },
+    "d618e3c9-1e9a-40b5-8253-96edaa236a4a": {
+      "type": "section-multi-column-icons",
+      "blocks": {
+        "template--14792088944727__d618e3c9-1e9a-40b5-8253-96edaa236a4a-1681229388cc29d5d3-0": {
+          "type": "text",
+          "settings": {
+            "icon": "icon-keyboard-arrow-return",
+            "color_icon": "#212121",
+            "svg-code": "",
+            "title": "Easy returns",
+            "sub_title": "",
+            "desc": "<p>Shop with confidence knowing our hassle-free returns policy allows for easy and stress-free returns, making your shopping experience seamless.</p>",
+            "link_title": "Learn more",
+            "link": ""
+          }
+        },
+        "template--14792088944727__d618e3c9-1e9a-40b5-8253-96edaa236a4a-1681229388cc29d5d3-1": {
+          "type": "text",
+          "settings": {
+            "icon": "icon-sea-transport-boat",
+            "color_icon": "#000000",
+            "svg-code": "",
+            "title": "Lower carbon",
+            "sub_title": "",
+            "desc": "<p>With our products we strive to mitigate the negative impact of human activity on the environment and promote sustainability.</p>",
+            "link_title": "Learn more",
+            "link": ""
+          }
+        },
+        "template--14792088944727__d618e3c9-1e9a-40b5-8253-96edaa236a4a-1681229388cc29d5d3-2": {
+          "type": "text",
+          "settings": {
+            "icon": "icon-conversation-chat-text",
+            "color_icon": "rgba(0,0,0,0)",
+            "svg-code": "",
+            "title": "Here for you",
+            "sub_title": "",
+            "desc": "<p>Enjoy peace of mind with our exceptional customer support, available to provide prompt assistance and ensure your satisfaction.</p>",
+            "link_title": "Learn more",
+            "link": ""
+          }
+        },
+        "template--14792088944727__d618e3c9-1e9a-40b5-8253-96edaa236a4a-1681229388cc29d5d3-3": {
+          "type": "text",
+          "settings": {
+            "icon": "icon-award-medal",
+            "color_icon": "rgba(0,0,0,0)",
+            "svg-code": "",
+            "title": "Fastest delivery",
+            "sub_title": "",
+            "desc": "<p>Experience the ultimate convenience of speedy delivery with our products. Always ensuring your satisfaction is our top priority.</p>",
+            "link_title": "Learn more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--14792088944727__d618e3c9-1e9a-40b5-8253-96edaa236a4a-1681229388cc29d5d3-0",
+        "template--14792088944727__d618e3c9-1e9a-40b5-8253-96edaa236a4a-1681229388cc29d5d3-1",
+        "template--14792088944727__d618e3c9-1e9a-40b5-8253-96edaa236a4a-1681229388cc29d5d3-2",
+        "template--14792088944727__d618e3c9-1e9a-40b5-8253-96edaa236a4a-1681229388cc29d5d3-3"
+      ],
+      "settings": {
+        "title": "",
+        "desc": "",
+        "heading_alignment": "center",
+        "alignment": "center",
+        "container": "small",
+        "grid": 2,
+        "spacing": 3,
+        "grid_mobile": "1",
+        "mobile_carousel": true,
+        "bg_color": "#ffffff",
+        "color_text": "rgba(0,0,0,0)",
+        "text_heading_color": false,
+        "text_border_color": true,
+        "divider_top": false,
+        "divider_bottom": false,
+        "heading_size": 3,
+        "icon_size": 30,
+        "icon_padding": 0,
+        "block_link_style": "hollow",
+        "section_link_title": "View all",
+        "section_link_link": "",
+        "section_link_style": "link link--arrow",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "section_bottom_margin": false
+      }
+    },
+    "product-recommendations": {
+      "type": "section-product-recommendations",
+      "settings": {
+        "title": "You may also like",
+        "desc": "",
+        "heading_alignment": "center",
+        "section_width": "large",
+        "maximum_products": 10,
+        "grid": 3,
+        "grid_mobile": "1",
+        "divider_top": false,
+        "divider_bottom": false,
+        "section_link_title": "View all",
+        "section_link_link": "",
+        "section_link_style": "link link--arrow",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "section_bottom_margin": false
+      }
+    }
+  },
+  "order": [
+    "34a36adf-1247-4229-adba-d56f4ca4cbca",
+    "main",
+    "9904a28f-6381-41fe-96eb-d4a73d60f0a0",
+    "af1e6c23-5338-467c-bee9-b9d9b3d9c22a",
+    "d618e3c9-1e9a-40b5-8253-96edaa236a4a",
+    "product-recommendations"
+  ]
+}

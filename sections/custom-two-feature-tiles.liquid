@@ -1,0 +1,385 @@
+{% comment %}
+  Section: Two Product Feature Tiles (Icon + Title + Subtitle)
+  ✅ Desktop + Mobile are fully independent:
+  - Separate padding, sizes, gaps, icon frame, text alignment height, title→subtitle spacing, heading size
+  - Mobile can be 1 or 2 columns (independent)
+  - Reduce bottom margin toggle included
+{% endcomment %}
+
+<section
+  class="
+    section
+    section--two-feature-tiles
+    section--{{ section.id }}
+    {% if section.settings.reduce_bottom_margin %}section--mb-0{% endif %}
+  "
+  style="
+    --bg: {{ section.settings.bg_color }};
+    --text: {{ section.settings.text_color }};
+    --muted: {{ section.settings.muted_text_color }};
+    --divider: {{ section.settings.divider_color }};
+    --icon: {{ section.settings.icon_color }};
+
+    --maxw: {{ section.settings.max_width }}px;
+
+    /* Desktop variables */
+    --d-pad-t: {{ section.settings.padding_top_desktop }}px;
+    --d-pad-b: {{ section.settings.padding_bottom_desktop }}px;
+    --d-inner-pad-x: {{ section.settings.inner_padding_x_desktop }}px;
+
+    --d-gap: {{ section.settings.tile_gap_desktop }}px;
+    --d-tile-max: {{ section.settings.tile_max_width_desktop }}px;
+
+    --d-icon-w: {{ section.settings.icon_frame_width_desktop }}px;
+    --d-icon-h: {{ section.settings.icon_frame_height_desktop }}px;
+
+    --d-heading-fs: {{ section.settings.heading_size_desktop }}px;
+    --d-title-fs: {{ section.settings.tile_title_size_desktop }}px;
+    --d-sub-fs: {{ section.settings.tile_subtitle_size_desktop }}px;
+    --d-title-sub-gap: {{ section.settings.title_subtitle_gap_desktop }}px;
+
+    --d-text-min: {{ section.settings.text_block_min_height_desktop }}px;
+
+    /* Mobile variables */
+    --m-pad-t: {{ section.settings.padding_top_mobile }}px;
+    --m-pad-b: {{ section.settings.padding_bottom_mobile }}px;
+    --m-inner-pad-x: {{ section.settings.inner_padding_x_mobile }}px;
+
+    --m-gap-y: {{ section.settings.tile_gap_mobile }}px;
+    --m-cols: {{ section.settings.mobile_columns }};
+
+    --m-icon-w: {{ section.settings.icon_frame_width_mobile }}px;
+    --m-icon-h: {{ section.settings.icon_frame_height_mobile }}px;
+
+    --m-heading-fs: {{ section.settings.heading_size_mobile }}px;
+    --m-title-fs: {{ section.settings.tile_title_size_mobile }}px;
+    --m-sub-fs: {{ section.settings.tile_subtitle_size_mobile }}px;
+    --m-title-sub-gap: {{ section.settings.title_subtitle_gap_mobile }}px;
+
+    --m-text-min: {{ section.settings.text_block_min_height_mobile }}px;
+  "
+>
+  <div class="tft__inner">
+    {% if section.settings.heading != blank %}
+      <div class="tft__head">
+        <h2 class="tft__heading">{{ section.settings.heading }}</h2>
+        {% if section.settings.show_divider %}
+          <div class="tft__divider" aria-hidden="true"></div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="tft__grid">
+      {% for block in section.blocks %}
+        <div class="tft__tile" {{ block.shopify_attributes }}>
+          {% if block.settings.link != blank %}
+            <a class="tft__tileLink" href="{{ block.settings.link }}">
+          {% else %}
+            <div class="tft__tileLink">
+          {% endif %}
+
+              <div class="tft__iconFrame">
+                {% if block.settings.icon_image != blank %}
+                  <img
+                    class="tft__iconImg"
+                    src="{{ block.settings.icon_image | image_url: width: 900 }}"
+                    width="{{ block.settings.icon_image.width }}"
+                    height="{{ block.settings.icon_image.height }}"
+                    alt="{{ block.settings.icon_image.alt | escape }}"
+                    loading="lazy"
+                  >
+                {% else %}
+                  <svg class="tft__iconSvg" viewBox="0 0 120 140" role="img" aria-label="Glass icon">
+                    <path d="M48 12c0-6 4-10 10-10h4c6 0 10 4 10 10v58c0 10 8 18 18 18h2c8 0 14 6 14 14v6c0 18-14 32-32 32H52c-18 0-32-14-32-32v-6c0-8 6-14 14-14h2c10 0 18-8 18-18V12z" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <path d="M32 96c6 10 14 14 28 14h0c14 0 22-4 28-14" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+                  </svg>
+                {% endif %}
+              </div>
+
+              <div class="tft__text">
+                {% if block.settings.title != blank %}
+                  <div class="tft__title">{{ block.settings.title }}</div>
+                {% endif %}
+                {% if block.settings.subtitle != blank %}
+                  <div class="tft__subtitle">{{ block.settings.subtitle }}</div>
+                {% endif %}
+              </div>
+
+          {% if block.settings.link != blank %}
+            </a>
+          {% else %}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Operational variables default to desktop */
+  .section--two-feature-tiles.section--{{ section.id }}{
+    --pad-t: var(--d-pad-t);
+    --pad-b: var(--d-pad-b);
+    --inner-pad-x: var(--d-inner-pad-x);
+
+    --gap: var(--d-gap);
+    --tile-max: var(--d-tile-max);
+
+    --icon-w: var(--d-icon-w);
+    --icon-h: var(--d-icon-h);
+
+    --heading-fs: var(--d-heading-fs);
+    --title-fs: var(--d-title-fs);
+    --sub-fs: var(--d-sub-fs);
+    --title-sub-gap: var(--d-title-sub-gap);
+
+    --text-min: var(--d-text-min);
+
+    background: var(--bg);
+    color: var(--text);
+    padding-top: var(--pad-t);
+    padding-bottom: var(--pad-b);
+  }
+
+  .section--two-feature-tiles.section--{{ section.id }} .tft__inner{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 var(--inner-pad-x);
+  }
+
+  .section--two-feature-tiles.section--{{ section.id }} .tft__head{
+    text-align: center;
+    margin-bottom: 34px;
+  }
+
+  .section--two-feature-tiles.section--{{ section.id }} .tft__heading{
+    margin: 0;
+    font-size: var(--heading-fs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .section--two-feature-tiles.section--{{ section.id }} .tft__divider{
+    width: 34px;
+    height: 3px;
+    background: var(--divider);
+    margin: 14px auto 0;
+    opacity: 0.6;
+  }
+
+  .section--two-feature-tiles.section--{{ section.id }} .tft__grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, var(--tile-max)));
+    justify-content: center;
+    column-gap: var(--gap);
+    row-gap: var(--gap);
+    align-items: stretch;
+  }
+
+  .section--two-feature-tiles.section--{{ section.id }} .tft__tile{
+    width: 100%;
+    max-width: var(--tile-max);
+    text-align: center;
+  }
+
+  .section--two-feature-tiles.section--{{ section.id }} .tft__tileLink{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    gap: 12px;
+  }
+
+  .section--two-feature-tiles.section--{{ section.id }} .tft__tileLink:hover{
+    opacity: 0.92;
+  }
+
+  /* Icon frame normalizes icon size differences */
+  .section--two-feature-tiles.section--{{ section.id }} .tft__iconFrame{
+    width: var(--icon-w);
+    height: var(--icon-h);
+    display: flex;
+    align-items: flex-end; /* bottom-align */
+    justify-content: center;
+    color: var(--icon);
+    overflow: hidden;
+  }
+
+  .section--two-feature-tiles.section--{{ section.id }} .tft__iconImg{
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .section--two-feature-tiles.section--{{ section.id }} .tft__iconSvg{
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    display: block;
+  }
+
+  /* Text alignment marker */
+  .section--two-feature-tiles.section--{{ section.id }} .tft__text{
+    min-height: var(--text-min);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .section--two-feature-tiles.section--{{ section.id }} .tft__title{
+    margin-top: 0;
+    font-size: var(--title-fs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+
+  .section--two-feature-tiles.section--{{ section.id }} .tft__subtitle{
+    margin-top: var(--title-sub-gap);
+    font-size: var(--sub-fs);
+    color: var(--muted);
+    opacity: 0.9;
+    line-height: 1.2;
+  }
+
+  /* Switch operational variables to mobile set */
+  @media (max-width: 749px){
+    .section--two-feature-tiles.section--{{ section.id }}{
+      --pad-t: var(--m-pad-t);
+      --pad-b: var(--m-pad-b);
+      --inner-pad-x: var(--m-inner-pad-x);
+
+      --gap: var(--m-gap-y);
+      --tile-max: 100%;
+
+      --icon-w: var(--m-icon-w);
+      --icon-h: var(--m-icon-h);
+
+      --heading-fs: var(--m-heading-fs);
+      --title-fs: var(--m-title-fs);
+      --sub-fs: var(--m-sub-fs);
+      --title-sub-gap: var(--m-title-sub-gap);
+
+      --text-min: var(--m-text-min);
+    }
+
+    .section--two-feature-tiles.section--{{ section.id }} .tft__head{
+      margin-bottom: 22px;
+    }
+
+    .section--two-feature-tiles.section--{{ section.id }} .tft__grid{
+      grid-template-columns: repeat(var(--m-cols), minmax(0, 1fr));
+      justify-content: stretch;
+      column-gap: var(--gap);
+      row-gap: var(--gap);
+    }
+
+    .section--two-feature-tiles.section--{{ section.id }} .tft__tile{
+      max-width: 100%;
+    }
+
+    .section--two-feature-tiles.section--{{ section.id }} .tft__tileLink{
+      gap: 10px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Two feature tiles",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "GLASSWARE MADE TO EXPERIENCE EVERY SIP" },
+    { "type": "checkbox", "id": "show_divider", "label": "Show divider", "default": true },
+    { "type": "checkbox", "id": "reduce_bottom_margin", "label": "Reduce bottom margin", "default": true },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#111111" },
+    { "type": "color", "id": "muted_text_color", "label": "Subtitle text", "default": "#8a8a8a" },
+    { "type": "color", "id": "divider_color", "label": "Divider", "default": "#111111" },
+    { "type": "color", "id": "icon_color", "label": "Fallback icon color (SVG)", "default": "#111111" },
+
+    { "type": "header", "content": "Global layout" },
+    { "type": "range", "id": "max_width", "label": "Max width", "min": 900, "max": 1800, "step": 50, "default": 1600 },
+
+    { "type": "header", "content": "Desktop settings" },
+    { "type": "range", "id": "padding_top_desktop", "label": "Padding top (desktop)", "unit": "px", "min": 0, "max": 140, "step": 2, "default": 40 },
+    { "type": "range", "id": "padding_bottom_desktop", "label": "Padding bottom (desktop)", "unit": "px", "min": 0, "max": 140, "step": 2, "default": 40 },
+    { "type": "range", "id": "inner_padding_x_desktop", "label": "Side padding (desktop)", "unit": "px", "min": 0, "max": 60, "step": 2, "default": 20 },
+
+    { "type": "range", "id": "heading_size_desktop", "label": "Heading size (desktop)", "min": 14, "max": 44, "step": 1, "default": 18 },
+
+    { "type": "range", "id": "tile_gap_desktop", "label": "Tile gap (desktop)", "unit": "px", "min": 0, "max": 160, "step": 2, "default": 40 },
+    { "type": "range", "id": "tile_max_width_desktop", "label": "Tile width (desktop)", "unit": "px", "min": 220, "max": 900, "step": 10, "default": 520 },
+
+    { "type": "range", "id": "icon_frame_width_desktop", "label": "Icon frame width (desktop)", "unit": "px", "min": 140, "max": 520, "step": 10, "default": 260 },
+    { "type": "range", "id": "icon_frame_height_desktop", "label": "Icon frame height (desktop)", "unit": "px", "min": 140, "max": 520, "step": 10, "default": 260 },
+
+    { "type": "range", "id": "tile_title_size_desktop", "label": "Title size (desktop)", "unit": "px", "min": 12, "max": 36, "step": 1, "default": 16 },
+    { "type": "range", "id": "tile_subtitle_size_desktop", "label": "Subtitle size (desktop)", "unit": "px", "min": 10, "max": 30, "step": 1, "default": 14 },
+    { "type": "range", "id": "title_subtitle_gap_desktop", "label": "Title → subtitle spacing (desktop)", "unit": "px", "min": 0, "max": 24, "step": 1, "default": 2 },
+
+    { "type": "range", "id": "text_block_min_height_desktop", "label": "Text alignment height (desktop)", "unit": "px", "min": 0, "max": 200, "step": 2, "default": 90 },
+
+    { "type": "header", "content": "Mobile settings" },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "Columns (mobile)",
+      "options": [
+        { "value": "1", "label": "1 column" },
+        { "value": "2", "label": "2 columns" }
+      ],
+      "default": "1"
+    },
+
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding top (mobile)", "unit": "px", "min": 0, "max": 140, "step": 2, "default": 28 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding bottom (mobile)", "unit": "px", "min": 0, "max": 140, "step": 2, "default": 28 },
+    { "type": "range", "id": "inner_padding_x_mobile", "label": "Side padding (mobile)", "unit": "px", "min": 0, "max": 40, "step": 2, "default": 16 },
+
+    { "type": "range", "id": "heading_size_mobile", "label": "Heading size (mobile)", "min": 12, "max": 34, "step": 1, "default": 16 },
+
+    { "type": "range", "id": "tile_gap_mobile", "label": "Tile gap (mobile)", "unit": "px", "min": 0, "max": 80, "step": 2, "default": 22 },
+
+    { "type": "range", "id": "icon_frame_width_mobile", "label": "Icon frame width (mobile)", "unit": "px", "min": 120, "max": 360, "step": 10, "default": 220 },
+    { "type": "range", "id": "icon_frame_height_mobile", "label": "Icon frame height (mobile)", "unit": "px", "min": 120, "max": 360, "step": 10, "default": 220 },
+
+    { "type": "range", "id": "tile_title_size_mobile", "label": "Title size (mobile)", "unit": "px", "min": 11, "max": 30, "step": 1, "default": 15 },
+    { "type": "range", "id": "tile_subtitle_size_mobile", "label": "Subtitle size (mobile)", "unit": "px", "min": 10, "max": 26, "step": 1, "default": 13 },
+    { "type": "range", "id": "title_subtitle_gap_mobile", "label": "Title → subtitle spacing (mobile)", "unit": "px", "min": 0, "max": 24, "step": 1, "default": 2 },
+
+    { "type": "range", "id": "text_block_min_height_mobile", "label": "Text alignment height (mobile)", "unit": "px", "min": 0, "max": 200, "step": 2, "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "limit": 6,
+      "settings": [
+        { "type": "image_picker", "id": "icon_image", "label": "Icon image (SVG/PNG)" },
+        { "type": "text", "id": "title", "label": "Title", "default": "STANDARD PROOF GLASS" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "(20%–45% ABV | 40–90 Proof)" },
+        { "type": "url", "id": "link", "label": "Link (optional)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Two feature tiles",
+      "blocks": [
+        { "type": "tile" },
+        { "type": "tile" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,154 @@
+{% doc %}
+  Render video player
+
+  @param {string} id - Video player ID
+  @param {string} video_type - Video type ('html5', 'youtube' or 'vimeo')
+  @param {object} [video] - Video object
+  @param {string} [external_video_id] - External video id
+  @param {string} [additional_classes] - Additional classes
+  @param {string} [additional_attributes] - Additional attributes
+  @param {object} [poster_image] - Video poster image
+  @param {string} [poster_image_loading] - Video poster image loading type (lazy or eager)
+  @param {string} [poster_image_sizes] - Video poster image sizes
+  @param {string} [poster_image_widths] - Video poster image widths
+  @param {string} [aspect_ratio] - Video aspect ratio in the form of '16 / 9'
+  @param {string} [button_color] - Button color (light, dark, primary)
+  @param {string} [muted] - Mute video
+  @param {boolean} [loop] - Enable loop
+  @param {boolean} [disable_controls] - Disable controls
+  @param {boolean} [plays_inline] - Enable playsinline attribute
+  @param {string} [exclude_controls] - Exclude controls from the player (bigPlay, progressBar, time, volume)
+{% enddoc %}
+
+{%- liquid
+  if poster_image_loading == blank
+    assign poster_image_loading = 'lazy'
+  endif
+
+  if poster_image_widths == blank
+    assign poster_image_widths = '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946'
+  endif
+
+  comment
+    TODO: Video preview images aren't seem to be resizing properly, ie crop is not working
+    Find a workaround
+  endcomment
+  assign poster_classes = 'video-poster'
+  assign poster_image_url = null
+  assign poster_height = 1946 | divided_by: video.aspect_ratio
+  if poster_image == null or poster_image == blank
+    if video_type == 'youtube'
+      assign poster_image_url = 'https://img.youtube.com/vi/' | append: external_video_id | append: '/maxresdefault.jpg'
+    elsif video_type == 'html5'
+      assign poster_image = video.preview_image | image_url: width: 1946, height: poster_height, crop: 'center' | image_tag: loading: poster_image_loading, sizes: poster_image_sizes, widths: poster_image_widths
+      assign aspect_ratio_difference = video.aspect_ratio | divided_by: video.preview_image.aspect_ratio
+      if aspect_ratio_difference < 0.95 or aspect_ratio_difference > 1.05
+        assign poster_classes = poster_classes | append: ' video-poster--cover'
+      endif
+    endif
+  else
+    if video_type == 'youtube' or video_type == 'vimeo'
+      assign poster_image_url = poster_image | image_url: width: 1946
+    else
+      assign aspect_ratio_difference = video.aspect_ratio | divided_by: poster_image.aspect_ratio
+      if aspect_ratio_difference < 0.95 or aspect_ratio_difference > 1.05
+        assign poster_classes = poster_classes | append: ' video-poster--cover'
+      endif
+    endif
+    assign poster_image = poster_image | image_url: width: 1946, height: poster_height, crop: 'center' | image_tag: loading: poster_image_loading, sizes: poster_image_sizes, widths: poster_image_widths
+  endif
+
+  assign video_tag = 'video'
+  if external_video_id
+    assign video_tag = 'div'
+  endif
+
+  if video_type == 'html5'
+    for video_source in video.sources
+      if video_source.format == 'mov' or video_source.format == 'mp4'
+        assign video_url = video_source.url
+        break
+      endif
+    endfor
+  endif
+
+  if button_color == blank
+    assign button_color = 'primary'
+  endif
+
+  if exclude_controls
+    assign exclude_controls_array = exclude_controls | split: ','
+    assign exclude_controls = ''
+    for control in exclude_controls_array
+      if control == 'bigPlay' or control == 'progressBar' or control == 'time' or control == 'volume'
+        assign exclude_controls = exclude_controls | append: control
+        unless forloop.last
+          assign exclude_controls = exclude_controls | append: ','
+        endunless
+      endif
+    endfor
+  endif
+-%}
+
+{% comment %} Styles are in base.css {% endcomment %}
+<script src="{{ 'video-player.js' | asset_url }}" type="module"></script>
+<video-player
+  class="video-player--button-{{ button_color }} {{ additional_classes }}"
+  data-type="{{ video_type }}"
+  {% if poster_image_url %}
+    data-poster="{{ poster_image_url }}"
+  {% endif %}
+  {% if aspect_ratio %}
+    style="--aspect-ratio: {{ aspect_ratio }}"
+  {% endif %}
+  {% if additional_attributes %}
+    {{ additional_attributes }}
+  {% endif %}
+  {% if muted %}
+    data-muted
+  {% endif %}
+  {% if loop %}
+    data-loop
+  {% endif %}
+  {% unless disable_controls %}
+    data-controls
+  {% endunless %}
+  {% if plays_inline %}
+    data-playsinline
+  {% endif %}
+  {% if exclude_controls %}
+    data-exclude-controls="{{ exclude_controls }}"
+  {% endif %}
+>
+  <video-element></video-element>
+  <video-poster
+    class="{{ poster_classes }}"
+    {% if video_type == 'vimeo' and poster_image == null %}
+      data-video-id="{{ external_video_id }}"
+    {% endif %}
+  >
+    {%- if poster_image -%}
+      {{ poster_image }}
+    {%- elsif poster_image_url -%}
+      {% comment %} theme-check-disable ImgWidthAndHeight, RemoteAsset {% endcomment %}
+      <img src="{{ poster_image_url }}" loading="lazy">
+      {% comment %} theme-check-enable ImgWidthAndHeight, RemoteAsset {% endcomment %}
+    {%- elsif video_type == 'youtube' -%}
+      {% comment %} theme-check-disable ImgWidthAndHeight, RemoteAsset {% endcomment %}
+      <img src="https://img.youtube.com/vi/{{ external_video_id }}/hqdefault.jpg" loading="lazy">
+      {% comment %} theme-check-enable ImgWidthAndHeight, RemoteAsset {% endcomment %}
+    {%- endif -%}
+  </video-poster>
+  {% render 'theme-spinner', tag: 'video-loading-indicator', hidden: true %}
+  <template>
+    <{{ video_tag }}
+      video-element
+      id="{{ id }}"
+      {% if video_type == 'html5' %}
+        src="{{ video_url }}"
+      {% else %}
+        data-{{- video_type -}}-id="{{ external_video_id }}"
+      {% endif %}
+    ></{{ video_tag }}>
+  </template>
+</video-player>

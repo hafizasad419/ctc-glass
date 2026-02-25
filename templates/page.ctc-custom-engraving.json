@@ -1,0 +1,64 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "page_width": "tiny"
+      }
+    },
+    "section_rich_text_ch8PEi": {
+      "type": "section-rich-text",
+      "name": "Rich text",
+      "settings": {
+        "section_title": "Custom Engraving (Scroll To the Bottom)",
+        "text": "<h2></h2><p>Every CTC glass starts with <strong>100% lead-free German crystal</strong>, strengthened with a <strong>0.8% titanium base</strong> for <strong>higher clarity</strong>, <strong>brighter sparkle</strong>, and <strong>greater durability</strong>. When you add custom engraving, we apply the same standard to the process: clean detail, consistent placement, and a premium finish.</p><h2>Why We Use UV (Not Sandblasting or CO₂)</h2><p>There are a few ways to mark glass. We use <strong>UV laser engraving</strong> because it delivers the best balance of <strong>detail, consistency, and cost</strong>—especially on curved, premium crystal.</p><p><strong>UV Laser Engraving (what we use)</strong></p><ul><li>Produces a crisp, high-resolution mark with sharp edges</li><li>Excellent for fine text, thin lines, and detailed logos</li><li>Creates a refined “frosted” look without heavy material removal</li></ul><p><strong>Sandblasting</strong></p><ul><li>Can create a deep matte etch, best suited for bold designs</li><li>Fine details and small text often soften at the edges</li><li>Requires masking and more manual labor, which raises time and cost</li></ul><p><strong>CO₂ Laser on Glass</strong></p><ul><li>Uses more heat, which can reduce edge sharpness and consistency on crystal</li><li>Fine detail is harder to hold reliably across curved surfaces</li><li>Often benefits from coatings/sprays and can be more variable on premium glass</li></ul><p><strong>In short:</strong> UV gives you <strong>laser precision</strong> with the <strong>elegant frosted finish</strong> people love from etched glass—without the drawbacks of heavy blasting or heat-heavy processes.</p><h2>Our 3D Galvo UV Laser: Built for Curved Glassware</h2><p>Most engraving systems are optimized for flat surfaces. Our glassware isn’t flat—so we use a <strong>specialized 3D Galvo UV laser</strong> made specifically for <strong>complex curvature</strong>.</p><h3>How a 3D Galvo UV Laser Works</h3><ul><li>A <strong>UV laser beam</strong> creates the mark in the glass surface.</li><li><strong>Galvo mirrors</strong> (high-speed precision mirrors) steer the beam to “draw” your design.</li><li>The “<strong>3D</strong>” capability dynamically adjusts the <strong>focus depth (Z-axis)</strong> while engraving, helping the laser stay properly focused as it moves over curves.</li><li>Result: a consistently sharp mark across the engraving area, even on challenging glass geometry.</li></ul><h2>Engraving Size and Placement Standards</h2><p>To keep results consistent and clean, we follow a precise standard on every engraved glass:</p><ul><li><strong>Maximum engraving size:</strong> <strong>40 mm × 40 mm</strong> (Height × Width).<br/><em>Whichever dimension reaches 40 mm first determines the final scale.</em></li><li><strong>Placement:</strong> <strong>Front side only</strong>, <strong>centered</strong> and positioned <strong>at the mid-height of the glass</strong> for a balanced look.</li></ul><h2>Fast Turnaround, No-Nonsense Service</h2><p>Most custom orders are completed in <strong>1–2 business days</strong>, depending on the current queue.<br/>Need it sooner? <strong>Call us.</strong> If a rush is possible, we’ll do our best to make it happen <strong>without any extra charge</strong>.</p><h2>Hand-Finished and Protected for Shipping</h2><p>After engraving, <strong>every glass is hand-polished and inspected</strong> for a clean, premium finish. For shipping, we use <strong>acid-free paper</strong> to protect the crystal and help prevent marking or scuffing in transit—so your glass arrives looking as flawless as it left our hands.</p><h2>Care and Cleaning</h2><p>Our engraved crystal is <strong>dishwasher safe</strong>, but for the best presentation we recommend <strong>hand drying or light polishing after washing</strong> to prevent water spots (a common issue with all quality glassware).</p><h2>Proof Preview Note</h2><p>The preview proof generated with your logo is <strong>not a perfect 1:1 scale</strong>, but it’s <strong>very close</strong> and reliable for confirming layout and overall look before we engrave.</p>",
+        "section_width": "tiny",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "section_bottom_margin": true
+      }
+    },
+    "custom_engraving_stepper": {
+      "type": "custom-engraving-stepper",
+      "settings": {
+        "step1_title": "Upload Your Logo",
+        "step1_subtitle": "Upload a colored image and we'll convert it to a clean black and white design for engraving.",
+        "step2_title": "Adjust Your Design",
+        "step2_subtitle": "Fine-tune the black and white conversion to get the perfect result.",
+        "step3_title": "Add Custom Text",
+        "step3_subtitle": "Add up to 3 lines of text. Each line costs +$0.50 per unit.",
+        "step4_title": "Preview on Glassware",
+        "step4_subtitle": "See how your design will look on our premium glassware.",
+        "step5_title": "Complete Your Order",
+        "step5_subtitle": "Review your custom engraved glassware and add to cart.",
+        "standard_proof_product": "standard-proof-glass",
+        "standard_proof_variant_id": "53061426446609",
+        "standard_proof_image": "shopify://shop_images/Step_4_Standard_Proof_V2.png",
+        "high_proof_product": "high-proof-glass-for-45-70-abv",
+        "high_proof_variant_id": "53061436604689",
+        "high_proof_image": "shopify://shop_images/Step_4_High_Proof_Glass_V2.png",
+        "frosted_overlay": "shopify://shop_images/download_1.svg",
+        "engraving_color": "#c9ced3",
+        "engraving_opacity": 95,
+        "engraving_fee": 0,
+        "text_line_fee": 50,
+        "aws_presign_endpoint": "https://jeer1e0vlg.execute-api.us-east-2.amazonaws.com/presign"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "section_rich_text_ch8PEi",
+    "custom_engraving_stepper"
+  ]
+}

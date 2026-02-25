@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "form": {
+      "type": "section-contact-form",
+      "settings": {
+        "title": "Send us an email",
+        "desc": "",
+        "heading_alignment": "center",
+        "section_width": "full",
+        "color_bg": "rgba(0,0,0,0)",
+        "color_text": "rgba(0,0,0,0)",
+        "color_default_heading": true,
+        "color_default_border": true,
+        "divider_top": false,
+        "divider_bottom": true,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "section_bottom_margin": false
+      }
+    },
+    "e4a1edbc-9749-48ba-aaa5-9886dd1701aa": {
+      "type": "section-map",
+      "blocks": {
+        "template--15046359547952__e4a1edbc-9749-48ba-aaa5-9886dd1701aa-1680698627d2855db2-0": {
+          "type": "map",
+          "settings": {
+            "title": "Boston Brewery & Tap",
+            "desc": "<p>123 Main Street<br/>Anytown, CA 91234<br/>800‑555‑0100<br/>store@email.com</p>",
+            "sub_desc": "<p>Monday - Thursday, 12:00 to 23:00<br/>Friday & Saturday, 12:00 to 00:00<br/>Sunday, Closed</p>",
+            "address": ""
+          }
+        },
+        "45d82b2e-aa0b-4a94-87df-54c395839f63": {
+          "type": "map",
+          "settings": {
+            "title": "The Hideaway Bar",
+            "desc": "<p>123 Main Street<br/>Anytown, CA 91234<br/>800‑555‑0100<br/>store@email.com</p>",
+            "sub_desc": "<p>Monday - Thursday, 12:00 to 23:00<br/>Friday & Saturday, 12:00 to 00:00<br/>Sunday, Closed</p>",
+            "address": ""
+          }
+        }
+      },
+      "block_order": [
+        "template--15046359547952__e4a1edbc-9749-48ba-aaa5-9886dd1701aa-1680698627d2855db2-0",
+        "45d82b2e-aa0b-4a94-87df-54c395839f63"
+      ],
+      "settings": {
+        "google_api_key": "",
+        "show_directions_btn": false,
+        "bg_color": "#ffffff",
+        "map_style": "light",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "section_bottom_margin": false
+      }
+    }
+  },
+  "order": ["main", "form", "e4a1edbc-9749-48ba-aaa5-9886dd1701aa"]
+}

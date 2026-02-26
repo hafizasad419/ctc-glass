@@ -95,7 +95,7 @@ Browser (Shopify Storefront)
 - **Add to Cart** button:
   1. Generates final SVG via Potrace (or builds text-only SVG)
   2. Crops and scales SVG to 40mm x 40mm
-  3. Renders SVG to PNG at 300 DPI (472x472 pixels) with embedded DPI metadata
+  3. Renders SVG to PNG at 600 DPI (944×944 pixels) with embedded DPI metadata
   4. Uploads both SVG and PNG to S3 via presigned URL
   5. Adds items to Shopify cart via `/cart/add.js` with line item properties
   6. Redirects to `/cart` on success
@@ -138,7 +138,7 @@ User's Image (color, any resolution)
     cropAndScaleSvg() — crops to content bounds, scales to 40mm x 40mm
         |
         v
-    Final SVG + rendered PNG at 300 DPI
+    Final SVG + rendered PNG at 600 DPI
 ```
 
 ### 4. Vectorization Strategy
@@ -171,7 +171,7 @@ The system uses a **two-tier vectorization** approach:
 | File | Content Type | Purpose |
 |---|---|---|
 | `{name}-engraving.svg` | `image/svg+xml` | Vector design file — used for laser engraving production |
-| `{name}-engraving.png` | `image/png` | 300 DPI raster — backup/reference, opens at correct size in Illustrator/Photoshop |
+| `{name}-engraving.png` | `image/png` | 600 DPI raster (944×944 px) — backup/reference, opens at 40mm in Illustrator/Photoshop |
 
 ### 6. Shopify Cart Integration
 
@@ -180,7 +180,7 @@ When the user clicks "Add to Cart," the following **line item properties** are a
 | Property | Value | Purpose |
 |---|---|---|
 | `_Engraving SVG (40mm)` | S3 URL or "Not available" | Vector file for production |
-| `_Engraving PNG (300dpi)` | S3 URL or "Not available" | Raster backup |
+| `_Engraving PNG (600dpi)` | S3 URL or "Not available" | Raster backup |
 | `_Text Lines` | e.g. `top: "ACME" (Roboto), bottom: "EST 2020" (Bebas Neue)` | Text details |
 | `_Text Line Count` | Number as string | For fee calculation |
 | `_Engraving Type` | "Logo + Text" or "Text Only" | Mode indicator |
@@ -276,9 +276,9 @@ All state is managed in a single `state` object within the `initStepper` closure
 | Format | Dimensions | DPI | Purpose |
 |---|---|---|---|
 | SVG | 40mm x 40mm (longest edge) | Vector (infinite) | Production file for laser engraving |
-| PNG | 472 x 472 pixels | 300 DPI (embedded in metadata) | Reference file, opens at 40mm in design software |
+| PNG | 944 x 944 pixels | 600 DPI (embedded in metadata) | Reference file, opens at 40mm in design software |
 
-The `cropAndScaleSvg()` function crops the SVG to content bounds and sets `width` and `height` attributes in millimeters. The `embedPngDpi()` function modifies the PNG's `pHYs` chunk to embed 300 DPI metadata.
+The `cropAndScaleSvg()` function crops the SVG to content bounds and sets `width` and `height` attributes in millimeters. The `embedPngDpi()` function modifies the PNG's `pHYs` chunk to embed 600 DPI metadata.
 
 ## Making Changes
 
@@ -288,7 +288,7 @@ The `cropAndScaleSvg()` function crops the SVG to content bounds and sets `width
 | Change fonts available | Liquid `<link>` tag for Google Fonts + JS font list in text rendering | Font must be loaded before canvas rendering |
 | Adjust default threshold/contrast | JS `state` initial values (lines 39-40) | Affects all new sessions |
 | Change engraving area size | JS `ENGRAVE_BOUNDARY` constant + SVG crop dimensions | Currently 40mm square |
-| Change export resolution | JS `EXPORT_SIZE_300DPI` and `EXPORT_SIZE_HIRES` constants | Affects PNG quality |
+| Change export resolution | JS `EXPORT_DPI` and `EXPORT_SIZE_PX` constants | Affects PNG quality |
 | Modify pricing structure | JS `calculatePrice()` and `updateOrderSummary()` functions + schema defaults | |
 | Change cart properties | JS `addToCart()` function, `properties` object | Properties starting with `_` are hidden from customers |
 | Change S3 bucket | Lambda environment variable + optional: theme setting URL | |
@@ -347,6 +347,6 @@ The `cropAndScaleSvg()` function crops the SVG to content bounds and sets `width
 - [ ] Check S3 bucket — verify SVG and PNG files exist
 - [ ] Test "Text Only" mode — verify no logo, no text fees, text-only SVG generated
 - [ ] Test without AWS endpoint configured — verify graceful fallback ("Not available")
-- [ ] Download SVG and PNG — verify files open at 40mm / 300 DPI
+- [ ] Download SVG and PNG — verify files open at 40mm / 600 DPI
 - [ ] Test on mobile — verify touch drag works, responsive layout
 - [ ] Test without customer login on Step 5 — verify login prompt shown

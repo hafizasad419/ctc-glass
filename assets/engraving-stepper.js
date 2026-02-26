@@ -1518,18 +1518,18 @@
           croppedSvgString = cropAndScaleSvg(svgString, el.textPreview, 40);
         }
 
-        // Generate PNG at 300 DPI (472×472) by rendering the cropped SVG
-        // Embed DPI metadata so it opens at correct size in Illustrator/Photoshop
+        // Generate PNG at EXPORT_DPI (944×944 for 600 DPI) by rendering the cropped SVG
+        // Embed DPI metadata so it opens at 40mm in Illustrator/Photoshop
         let pngBlob = null;
         if (croppedSvgString) {
           try {
-            const pngCanvas = await renderSvgToPngCanvas(svgString, EXPORT_SIZE_300DPI);
+            const pngCanvas = await renderSvgToPngCanvas(svgString, EXPORT_SIZE_PX);
             if (pngCanvas) {
               const rawBlob = await new Promise(resolve => {
                 pngCanvas.toBlob(resolve, 'image/png', 1.0);
               });
-              // Embed 300 DPI metadata into the PNG
-              pngBlob = await embedPngDpi(rawBlob, 300);
+              // Embed DPI metadata into the PNG so it opens at 40mm in design software
+              pngBlob = await embedPngDpi(rawBlob, EXPORT_DPI);
             }
           } catch (pngErr) {
             console.warn('PNG generation failed:', pngErr);
@@ -1577,7 +1577,7 @@
 
         const properties = {
           '_Engraving SVG (40mm)': svgUrl || 'Not available',
-          '_Engraving PNG (300dpi)': pngUrl || 'Not available',
+          '_Engraving PNG (600dpi)': pngUrl || 'Not available',
           '_Text Lines': textLines > 0 ? textDetails.join(', ') : 'None',
           '_Text Line Count': String(textLines),
           '_Engraving Type': state.textOnlyMode ? 'Text Only' : 'Logo + Text',
@@ -2036,17 +2036,17 @@
         return;
       }
       
-      // Render the cropped/scaled SVG to PNG at 300 DPI (472x472)
-      const pngCanvas = await renderSvgToPngCanvas(svg, EXPORT_SIZE_300DPI);
+      // Render the cropped/scaled SVG to PNG at HD resolution (944×944, 600 DPI)
+      const pngCanvas = await renderSvgToPngCanvas(svg, EXPORT_SIZE_PX);
       
       if (!pngCanvas) {
         alert('Failed to generate PNG. Please try again.');
         return;
       }
       
-      // Convert canvas to blob, then embed 300 DPI metadata
+      // Convert canvas to blob, then embed DPI metadata
       const rawBlob = await new Promise(resolve => pngCanvas.toBlob(resolve, 'image/png', 1.0));
-      const pngWithDpi = await embedPngDpi(rawBlob, 300);
+      const pngWithDpi = await embedPngDpi(rawBlob, EXPORT_DPI);
       
       const link = document.createElement('a');
       link.download = `${state.originalFileName}-engraving.png`;
@@ -2111,8 +2111,9 @@
       return bounds;
     }
 
-    // Export size: 472px = 300 DPI at 40mm (40mm = 1.575in, 1.575 × 300 = 472)
-    const EXPORT_SIZE_300DPI = 472;
+    // HD export: 600 DPI at 40mm (40mm ≈ 1.5748 in → 1.5748 × 600 ≈ 944px)
+    const EXPORT_DPI = 600;
+    const EXPORT_SIZE_PX = Math.round(1.5748 * EXPORT_DPI);
 
     // Embed DPI metadata (pHYs chunk) into a PNG blob
     // This makes the PNG open at the correct physical size in Illustrator/Photoshop
@@ -2196,7 +2197,7 @@
 
     // Render SVG string to a PNG canvas at specified size
     // This ensures PNG matches the SVG exactly
-    function renderSvgToPngCanvas(svgString, targetSize = EXPORT_SIZE_300DPI) {
+    function renderSvgToPngCanvas(svgString, targetSize = EXPORT_SIZE_PX) {
       return new Promise((resolve) => {
         // First crop/scale the SVG to 40mm square with content touching edges
         const croppedSvg = cropAndScaleSvg(svgString, el.textPreview, 40);

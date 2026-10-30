@@ -12,7 +12,7 @@
     assign transparent_header = true
   endif
 -%}
-{{ 'section-announcement-bar.css' | asset_url | stylesheet_tag' }}
+{{ 'section-announcement-bar.css' | asset_url | stylesheet_tag }}
 {{ 'component-header.css' | asset_url | stylesheet_tag }}
 {{ 'component-navigation-drawer.css' | asset_url | stylesheet_tag }}
 {%- if transparent_header -%}
@@ -22,3 +22,13 @@
 {{ 'component-media-gallery.css' | asset_url | stylesheet_tag }}
 {{ 'component-product.css' | asset_url | stylesheet_tag }}
 {{ 'section-product.css' | asset_url | stylesheet_tag }}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{{ 'section-announcement-bar.css' | asset_url | stylesheet_tag' }}"
+  to: "{{ 'section-announcement-bar.css' | asset_url | stylesheet_tag }}"
+  position: 560..625
+{% endcomment %}
